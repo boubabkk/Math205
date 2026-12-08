@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH 205 Workspace</title>
+<meta name="description" content="Lectures, exercises, visual labs and a formula sheet for MATH 205 (Calculus II, Concordia).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23818CF8' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="shell">
+<nav class="nav" aria-label="Workspace">
+<span class="brand">MATH 205</span>
+<span class="brand-sub">Calculus II · Concordia</span>
+<div class="nav-sep">Learn</div>
+<button class="nav-link" data-view="plan"><span class="ic">▦</span>Course plan</button>
+<button class="nav-link" data-view="lectures"><span class="ic">∫</span>Lectures</button>
+<button class="nav-link" data-view="formulas"><span class="ic">Σ</span>Formula sheet</button>
+<div class="nav-sep">Practise</div>
+<button class="nav-link" data-view="exercises"><span class="ic">✓</span>Exercises</button>
+<button class="nav-link" data-view="labs"><span class="ic">◔</span>Visual labs</button>
+<button class="nav-link" data-view="practice"><span class="ic">✎</span>Practice problems</button>
+<button class="nav-link" data-view="cards"><span class="ic">❐</span>Flashcards</button>
+<button class="nav-link" data-view="grade"><span class="ic">%</span>Grade calculator</button>
+<div class="nav-prog" aria-live="polite"><span id="progText">0 of 24 lectures read</span><div class="bar"><i id="progBar" style="width:0%"></i></div><span id="progText2" style="display:block;margin-top:8px">0 of 11 weeks of problems done</span><div class="bar"><i id="progBar2" style="width:0%"></i></div></div>
+</nav>
+<div class="content">
+<main>
+
+<section id="lectures" aria-label="Lectures" hidden>
+<div class="lec-wrap">
+<nav class="side-panel" id="lecList" aria-label="Lecture list"></nav>
+<div><select class="lec-pick" id="lecPick" aria-label="Choose a lecture"></select><article class="lesson" id="lesson"></article></div>
+</div>
+</section>
+<section id="exercises" aria-label="Exercises" hidden>
+<div class="lec-wrap">
+<nav class="side-panel" aria-label="Sections"><div style="padding:6px 8px;font-weight:700" id="exTotal"></div><div id="exList"></div></nav>
+<div id="exMain" style="max-width:860px"><select class="lec-pick" id="exPick" aria-label="Choose a section"></select><div id="exHead"></div>
+<div class="ex-tip"><b>How to answer:</b> type exact values like <code>8/3</code>, <code>pi/4</code>, <code>ln(2)</code>, <code>sqrt(3)</code>, <code>e^2</code>, or a decimal. For antiderivatives use <code>x</code>: <code>x^3/3 - cos(x)</code>, <code>ln(x^2+1)/2</code>, <code>atan(x)</code>, <code>e^(3x)</code>. Any constant \(C\) is fine. Your solved exercises are saved.</div>
+<div id="exCards"></div></div>
+</div>
+</section>
+<section id="formulas" aria-label="Formula sheet" hidden>
+<div class="fs-head"><div><h2>Formula sheet</h2><p class="muted" style="margin:0;max-width:720px">Everything from the course in one place, in the order of the outline. Print it (or save as PDF) to review before exams. Check with your instructor whether any formula sheet is allowed in the exam itself.</p></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><input class="fs-search" id="fsSearch" type="search" placeholder="Filter (e.g. series, sec, volume)" aria-label="Filter the formula sheet"><button class="btn pri" id="fsPrint">Print / save PDF</button></div></div>
+<div class="fs-jump" id="fsJump"></div>
+<div class="fs-grid">
+<section class="fs" id="fs-alg"><h3>Algebra and trig identities</h3>
+<div class="f">\(\sin^2x+\cos^2x=1\)</div><div class="f">\(1+\tan^2x=\sec^2x,\quad1+\cot^2x=\csc^2x\)</div>
+<div class="f">\(\sin2x=2\sin x\cos x\)</div><div class="f">\(\cos2x=\cos^2x-\sin^2x=1-2\sin^2x=2\cos^2x-1\)</div>
+<div class="f">\(\sin^2x=\dfrac{1-\cos2x}{2},\quad\cos^2x=\dfrac{1+\cos2x}{2}\)</div>
+<div class="f">\(\sin mx\sin nx=\tfrac12[\cos(m-n)x-\cos(m+n)x]\)</div>
+<div class="f">\(\sin mx\cos nx=\tfrac12[\sin(m-n)x+\sin(m+n)x]\)</div>
+<div class="f">\(\cos mx\cos nx=\tfrac12[\cos(m-n)x+\cos(m+n)x]\)</div>
+<div class="f">\(\sin(-x)=-\sin x,\ \cos(-x)=\cos x\)</div><div class="f">\(\ln(ab)=\ln a+\ln b,\ \ln a^r=r\ln a\)</div>
+<div class="f">Unit circle: \(\sin\tfrac\pi6=\tfrac12,\ \sin\tfrac\pi4=\tfrac{\sqrt2}2,\ \sin\tfrac\pi3=\tfrac{\sqrt3}2\)</div><div class="f">\(\tan\tfrac\pi4=1,\ \tan\tfrac\pi3=\sqrt3,\ \tan\tfrac\pi6=\tfrac1{\sqrt3}\)</div>
+</section>
+
+<section class="fs" id="fs-der"><h3>Derivatives (review)</h3>
+<div class="f">\((x^n)'=nx^{n-1},\ (e^x)'=e^x,\ (a^x)'=a^x\ln a,\ (\ln x)'=\tfrac1x\)</div>
+<div class="f">\((\sin x)'=\cos x,\ (\cos x)'=-\sin x,\ (\tan x)'=\sec^2x\)</div>
+<div class="f">\((\sec x)'=\sec x\tan x,\ (\csc x)'=-\csc x\cot x\)</div>
+<div class="f">\((\cot x)'=-\csc^2x\)</div>
+<div class="f">\((\sin^{-1}x)'=\dfrac1{\sqrt{1-x^2}},\ (\tan^{-1}x)'=\dfrac1{1+x^2}\)</div>
+<div class="f">\((\sec^{-1}x)'=\dfrac1{|x|\sqrt{x^2-1}}\)</div>
+<div class="f">Product \((fg)'=f'g+fg'\); chain \((f(g))'=f'(g)\,g'\)</div>
+<div class="f">Quotient \(\left(\tfrac fg\right)'=\dfrac{f'g-fg'}{g^2}\)</div>
+<div class="f">L'Hôpital: for \(\tfrac00\) or \(\tfrac\infty\infty\), \(\lim\tfrac fg=\lim\tfrac{f'}{g'}\)</div>
+</section>
+
+<section class="fs" id="fs-sum"><h3>Sums and Riemann sums (5.1–5.3)</h3>
+<div class="f">\(\displaystyle\sum_{k=1}^nk=\frac{n(n+1)}2,\quad\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6\)</div><div class="f">\(\displaystyle\sum_{k=1}^nk^3=\left(\frac{n(n+1)}2\right)^2,\quad\sum_{k=1}^n c=nc\)</div>
+<div class="f">\(\Delta x=\dfrac{b-a}{n},\ x_k=a+k\Delta x;\quad\displaystyle\int_a^bf\,dx=\lim_{n\to\infty}\sum_{k=1}^nf(x_k)\Delta x\)</div>
+<div class="f">\(\int_b^af=-\int_a^bf,\ \int_a^af=0,\ \int_a^bf+\int_b^cf=\int_a^cf\)</div>
+<div class="f">\((\min f)(b-a)\le\int_a^bf\le(\max f)(b-a)\)</div>
+<div class="f">Average value: \(\operatorname{av}(f)=\dfrac1{b-a}\displaystyle\int_a^bf(x)\,dx\)</div>
+</section>
+
+<section class="fs" id="fs-ftc"><h3>Fundamental Theorem (5.4)</h3>
+<div class="f">FTC 1: \(\dfrac{d}{dx}\displaystyle\int_a^xf(t)\,dt=f(x)\)</div>
+<div class="f">With chain rule: \(\dfrac{d}{dx}\displaystyle\int_{v(x)}^{u(x)}f(t)\,dt=f(u)u'-f(v)v'\)</div>
+<div class="f">FTC 2: \(\displaystyle\int_a^bf(x)\,dx=F(b)-F(a)\) where \(F'=f\)</div>
+<div class="f">Net change: \(\int_a^bF'(x)\,dx=F(b)-F(a)\); distance \(=\int_a^b|v(t)|\,dt\)</div>
+</section>
+
+<section class="fs fs-wide" id="fs-anti"><h3>Antiderivatives (4.8, 8.1, 8.3)</h3>
+<div class="tbl"><table>
+<tr><td>\(\int x^n\,dx=\dfrac{x^{n+1}}{n+1}+C\ (n\ne-1)\)</td><td>\(\int\frac1x\,dx=\ln|x|+C\)</td></tr>
+<tr><td>\(\int e^{kx}dx=\tfrac1ke^{kx}+C\)</td><td>\(\int a^xdx=\dfrac{a^x}{\ln a}+C\)</td></tr>
+<tr><td>\(\int\sin kx\,dx=-\tfrac1k\cos kx+C\)</td><td>\(\int\cos kx\,dx=\tfrac1k\sin kx+C\)</td></tr>
+<tr><td>\(\int\sec^2x\,dx=\tan x+C\)</td><td>\(\int\csc^2x\,dx=-\cot x+C\)</td></tr>
+<tr><td>\(\int\sec x\tan x\,dx=\sec x+C\)</td><td>\(\int\csc x\cot x\,dx=-\csc x+C\)</td></tr>
+<tr><td>\(\int\tan x\,dx=\ln|\sec x|+C\)</td><td>\(\int\cot x\,dx=\ln|\sin x|+C\)</td></tr>
+<tr><td>\(\int\sec x\,dx=\ln|\sec x+\tan x|+C\)</td><td>\(\int\csc x\,dx=-\ln|\csc x+\cot x|+C\)</td></tr>
+<tr><td>\(\int\sec^3x\,dx=\tfrac12\sec x\tan x+\tfrac12\ln|\sec x+\tan x|+C\)</td><td>\(\int\tan^2x\,dx=\tan x-x+C\)</td></tr>
+<tr><td>\(\int\dfrac{dx}{\sqrt{a^2-x^2}}=\sin^{-1}\dfrac xa+C\)</td><td>\(\int\dfrac{dx}{a^2+x^2}=\dfrac1a\tan^{-1}\dfrac xa+C\)</td></tr>
+<tr><td>\(\int\dfrac{dx}{x\sqrt{x^2-a^2}}=\dfrac1a\sec^{-1}\left|\dfrac xa\right|+C\)</td><td>\(\int\ln x\,dx=x\ln x-x+C\)</td></tr>
+<tr><td>\(\int\sin^2x\,dx=\dfrac x2-\dfrac{\sin2x}4+C\)</td><td>\(\int\cos^2x\,dx=\dfrac x2+\dfrac{\sin2x}4+C\)</td></tr>
+<tr><td>\(\int\dfrac{g'(x)}{g(x)}dx=\ln|g(x)|+C\)</td><td>\(\int\dfrac{dx}{(x-r)^2}=-\dfrac1{x-r}+C\)</td></tr>
+</table></div>
+</section>
+
+<section class="fs" id="fs-sub"><h3>Substitution (5.5, 5.6)</h3>
+<div class="f">\(\int f(g(x))g'(x)\,dx=\int f(u)\,du,\quad u=g(x)\)</div>
+<div class="f">\(\displaystyle\int_a^bf(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du\)</div>
+<div class="f">Even: \(\int_{-a}^af=2\int_0^af\); odd: \(\int_{-a}^af=0\)</div>
+</section>
+
+<section class="fs" id="fs-ibp"><h3>Integration by parts (8.2)</h3>
+<div class="f">\(\int u\,dv=uv-\int v\,du;\quad\int_a^bu\,dv=[uv]_a^b-\int_a^bv\,du\)</div>
+<div class="f">Choose \(u\) by LIATE: Log, Inverse trig, Algebraic, Trig, Exponential</div>
+<div class="f">\(\int x^ne^x\): tabular; \(\int e^{ax}\cos bx\): parts twice, solve for \(I\)</div>
+</section>
+
+<section class="fs" id="fs-trig"><h3>Trig integrals (8.3)</h3>
+<div class="f">\(\sin^m\cos^n\): \(m\) odd → save \(\sin x\), \(u=\cos x\); \(n\) odd → save \(\cos x\), \(u=\sin x\); both even → half-angle</div>
+<div class="f">\(\tan^m\sec^n\): \(n\) even → save \(\sec^2x\), \(u=\tan x\); \(m\) odd → save \(\sec x\tan x\), \(u=\sec x\)</div>
+<div class="f">\(\sqrt{1\pm\cos2x}\): use \(1+\cos2x=2\cos^2x,\ 1-\cos2x=2\sin^2x\)</div>
+</section>
+
+<section class="fs" id="fs-tsub"><h3>Trig substitution (8.4)</h3>
+<div class="tbl"><table>
+<tr><td>\(\sqrt{a^2-x^2}\)</td><td>\(x=a\sin\theta\)</td><td>\(\to a\cos\theta\)</td></tr>
+<tr><td>\(\sqrt{a^2+x^2}\)</td><td>\(x=a\tan\theta\)</td><td>\(\to a\sec\theta\)</td></tr>
+<tr><td>\(\sqrt{x^2-a^2}\)</td><td>\(x=a\sec\theta\)</td><td>\(\to a\tan\theta\)</td></tr>
+</table></div>
+<div class="f">Convert back with a right triangle. Complete the square first if needed.</div>
+</section>
+
+<section class="fs" id="fs-pf"><h3>Partial fractions (8.5)</h3>
+<div class="f">Divide first if \(\deg(\text{top})\ge\deg(\text{bottom})\)</div>
+<div class="f">\((x-r)^m\to\dfrac{A_1}{x-r}+\cdots+\dfrac{A_m}{(x-r)^m}\)</div>
+<div class="f">\((x^2+px+q)^n\to\dfrac{B_1x+C_1}{x^2+px+q}+\cdots+\dfrac{B_nx+C_n}{(x^2+px+q)^n}\)</div>
+<div class="f">Distinct linear factors: cover-up method (plug in the root)</div>
+</section>
+
+<section class="fs" id="fs-area"><h3>Area and volume (5.6, 6.1)</h3>
+<div class="f">\(A=\displaystyle\int_a^b(\text{top}-\text{bottom})\,dx=\int_c^d(\text{right}-\text{left})\,dy\)</div>
+<div class="f">Slicing: \(V=\int_a^bA(x)\,dx\)</div>
+<div class="f">Disk: \(V=\pi\displaystyle\int_a^bR(x)^2\,dx\)</div>
+<div class="f">Washer: \(V=\pi\displaystyle\int_a^b\left[R(x)^2-r(x)^2\right]dx\)</div>
+<div class="f">About \(y=k\): radius \(=|f(x)-k|\); vertical axis → integrate in \(y\)</div>
+</section>
+
+<section class="fs" id="fs-imp"><h3>Improper integrals (8.8)</h3>
+<div class="f">\(\displaystyle\int_a^\infty f=\lim_{b\to\infty}\int_a^bf;\quad\int_{-\infty}^\infty f=\int_{-\infty}^cf+\int_c^\infty f\)</div>
+<div class="f">Blow-up at \(c\) in \([a,b]\): split at \(c\), both parts must converge</div>
+<div class="f">\(\displaystyle\int_1^\infty\frac{dx}{x^p}\): converges iff \(p\gt1\) (value \(\tfrac1{p-1}\))</div>
+<div class="f">\(\displaystyle\int_0^1\frac{dx}{x^p}\): converges iff \(p\lt1\) (value \(\tfrac1{1-p}\))</div>
+<div class="f">\(\int_0^\infty e^{-ax}dx=\tfrac1a\ (a\gt0)\); comparison and limit comparison as for series</div>
+</section>
+
+<section class="fs" id="fs-seq"><h3>Sequences (10.1)</h3>
+<div class="f">\(\dfrac{\ln n}n\to0,\ \sqrt[n]n\to1,\ x^{1/n}\to1\ (x\gt0)\)</div>
+<div class="f">\(x^n\to0\ (|x|\lt1),\ \left(1+\dfrac xn\right)^n\to e^x,\ \dfrac{x^n}{n!}\to0\)</div>
+<div class="f">Growth: \(\ln n\ll n^p\ll c^n\ll n!\ll n^n\)</div>
+<div class="f">Sandwich; \(|a_n|\to0\Rightarrow a_n\to0\); bounded + monotonic ⇒ converges</div>
+</section>
+
+<section class="fs fs-wide" id="fs-tests"><h3>Series tests (10.2–10.6)</h3>
+<div class="tbl"><table>
+<tr><th>Test</th><th>Use when</th><th>Conclusion</th></tr>
+<tr><td>nth-term</td><td>Always first</td><td>\(a_n\not\to0\Rightarrow\) diverges (says nothing if \(a_n\to0\))</td></tr>
+<tr><td>Geometric</td><td>\(\sum ar^{n-1}\)</td><td>\(=\dfrac a{1-r}\) if \(|r|\lt1\); diverges if \(|r|\ge1\)</td></tr>
+<tr><td>p-series</td><td>\(\sum\dfrac1{n^p}\)</td><td>Converges iff \(p\gt1\)</td></tr>
+<tr><td>Telescoping</td><td>Terms cancel</td><td>Find \(s_n\), take its limit</td></tr>
+<tr><td>Integral</td><td>\(f\) positive, continuous, decreasing</td><td>Same as \(\int_N^\infty f\); \(\int_{n+1}^\infty f\le R_n\le\int_n^\infty f\)</td></tr>
+<tr><td>Direct comparison</td><td>\(0\le a_n\le b_n\)</td><td>\(\sum b\) conv ⇒ \(\sum a\) conv; \(\sum a\) div ⇒ \(\sum b\) div</td></tr>
+<tr><td>Limit comparison</td><td>Fractions of powers</td><td>\(\lim\frac{a_n}{b_n}=c\in(0,\infty)\) ⇒ same behaviour</td></tr>
+<tr><td>Ratio</td><td>Factorials, \(c^n\)</td><td>\(\rho=\lim\left|\frac{a_{n+1}}{a_n}\right|\): \(\lt1\) abs. conv; \(\gt1\) div; \(=1\) no info</td></tr>
+<tr><td>Root</td><td>\((\ldots)^n\)</td><td>\(\rho=\lim\sqrt[n]{|a_n|}\): same as ratio</td></tr>
+<tr><td>Alternating</td><td>\(\sum(-1)^nu_n\)</td><td>\(u_n\gt0\), decreasing, \(\to0\) ⇒ converges; \(|S-s_n|\le u_{n+1}\)</td></tr>
+</table></div>
+<div class="f">Absolute convergence ⇒ convergence. Conditional: \(\sum a_n\) converges but \(\sum|a_n|\) diverges.</div>
+</section>
+
+<section class="fs" id="fs-pow"><h3>Power series (10.7)</h3>
+<div class="f">\(\sum c_n(x-a)^n\): ratio test on \(|u_n|\) → \(|x-a|\lt R\)</div>
+<div class="f">Check both endpoints \(x=a\pm R\) separately</div>
+<div class="f">Term-by-term \(\frac{d}{dx}\) and \(\int\): same \(R\), endpoints may change</div>
+<div class="f">\(\dfrac1{1-x}=\sum x^n\), so \(\dfrac1{(1-x)^2}=\sum nx^{n-1}\) (\(|x|\lt1\))</div>
+</section>
+
+<section class="fs" id="fs-tay"><h3>Taylor and Maclaurin (10.8)</h3>
+<div class="f">\(f(x)=\displaystyle\sum_{k=0}^\infty\frac{f^{(k)}(a)}{k!}(x-a)^k\); Maclaurin: \(a=0\)</div>
+<div class="f">\(P_n(x)=f(a)+f'(a)(x-a)+\cdots+\dfrac{f^{(n)}(a)}{n!}(x-a)^n\)</div>
+<div class="f">Build new series by substituting, multiplying by \(x^k\), differentiating, integrating</div>
+</section>
+
+<section class="fs fs-wide" id="fs-mac"><h3>Maclaurin series to memorize</h3>
+<div class="tbl"><table>
+<tr><th>Function</th><th>Series</th><th>Converges for</th></tr>
+<tr><td>\(\dfrac1{1-x}\)</td><td>\(1+x+x^2+x^3+\cdots=\sum x^n\)</td><td>\(|x|\lt1\)</td></tr>
+<tr><td>\(\dfrac1{1+x}\)</td><td>\(1-x+x^2-x^3+\cdots=\sum(-1)^nx^n\)</td><td>\(|x|\lt1\)</td></tr>
+<tr><td>\(e^x\)</td><td>\(1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots=\sum\dfrac{x^n}{n!}\)</td><td>all \(x\)</td></tr>
+<tr><td>\(\sin x\)</td><td>\(x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots=\sum\dfrac{(-1)^nx^{2n+1}}{(2n+1)!}\)</td><td>all \(x\)</td></tr>
+<tr><td>\(\cos x\)</td><td>\(1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\cdots=\sum\dfrac{(-1)^nx^{2n}}{(2n)!}\)</td><td>all \(x\)</td></tr>
+<tr><td>\(\ln(1+x)\)</td><td>\(x-\dfrac{x^2}2+\dfrac{x^3}3-\cdots=\sum_{n\ge1}\dfrac{(-1)^{n+1}x^n}{n}\)</td><td>\(-1\lt x\le1\)</td></tr>
+<tr><td>\(\tan^{-1}x\)</td><td>\(x-\dfrac{x^3}3+\dfrac{x^5}5-\cdots=\sum\dfrac{(-1)^nx^{2n+1}}{2n+1}\)</td><td>\(-1\le x\le1\)</td></tr>
+</table></div>
+<div class="f">Famous sums: \(\sum_{n\ge1}\frac{(-1)^{n+1}}n=\ln2,\ \sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6,\ \sum_{n\ge0}\frac1{n!}=e\)</div>
+</section>
+</div>
+
+</section>
+
+<section id="plan" aria-label="Course plan">
+<div class="plan-head">
+<div><h2>12-week plan</h2><p class="muted" style="margin:0;max-width:720px">Each week lists the textbook sections and every recommended problem from the outline. Tick problems as you finish them. A week turns green when all its problems are done.</p></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start"><button class="btn" id="expandAll">Open all weeks</button><button class="btn" id="resetPlan">Reset ticks</button></div>
+</div>
+<div class="tips">
+<div class="tip"><b>How an A happens here</b>The final is worth 60–80%. Doing every recommended problem, then mixed practice before each exam, matters more than anything else.</div>
+<div class="tip"><b>Every week</b>Lecture → tutorial → WeBWorK assignment (10%, no late work) → read the lecture here → do the exercises (easy, medium, hard) → the textbook problems below.</div>
+<div class="tip"><b>Check your 2027 outline</b>This plan uses the Winter 2025 outline. Confirm sections, the midterm date and the final schedule with your instructor in January.</div>
+</div>
+<div class="weeks" id="weeks"></div>
+</section>
+
+<section id="labs" aria-label="Visual labs" hidden>
+<h2>Visual labs</h2>
+<p class="muted" style="margin:0 0 14px">Move the sliders and watch the math happen. Each lab matches a week of the course.</p>
+<div class="lab-nav" id="labNav"></div>
+<div id="labArea"></div>
+</section>
+
+<section id="practice" aria-label="Practice" hidden>
+<h2>Practice</h2>
+<p class="muted" style="margin:0 0 14px">New problems every time. Type an exact answer (like <code>8/3</code>, <code>e-1</code>, <code>ln(3)</code>, <code>pi/2</code>) or a decimal. Use hints before the solution.</p>
+<div class="prac">
+<div class="topics" id="topics"></div>
+<div class="card" style="display:flex;flex-direction:column;gap:14px" id="probCard"></div>
+</div>
+</section>
+
+<section id="cards" aria-label="Flashcards" hidden>
+<h2>Flashcards</h2>
+<p class="muted" style="margin:0 0 14px">Tap the card to flip it. Cards you mark "Again" come back sooner; "Got it" pushes them later.</p>
+<div class="fc-wrap">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="fc" id="fc" role="button" tabindex="0" aria-label="Flip card"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" id="fcAgain">Again</button><button class="btn pri" id="fcGood">Got it</button></div>
+<p class="muted" id="fcStat" style="text-align:center;margin:0;font-size:14px"></p>
+</div>
+<div class="deck" id="deck"></div>
+</div>
+</section>
+
+<section id="grade" aria-label="Grade calculator" hidden>
+<h2>Grade calculator</h2>
+<p class="muted" style="margin:0 0 14px">From the outline: your grade is the higher of A (10% assignments, 30% midterm, 60% final) or B (10% assignments, 10% midterm, 80% final). Letter cut-offs are set by your instructor, so pick your own target.</p>
+<div class="gr">
+<div class="card">
+<div class="gfield"><label for="gA">Assignments average (%)</label><input id="gA" type="number" min="0" max="100" value="90"></div>
+<div class="gfield"><label for="gM">Midterm (%)</label><input id="gM" type="number" min="0" max="100" value="75"></div>
+<div class="gfield"><label for="gF">Final exam (%)</label><input id="gF" type="number" min="0" max="100" value="85"></div>
+<div class="gfield"><label for="gT">Target course grade (%)</label><input id="gT" type="number" min="0" max="100" value="85"></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="scheme"><div class="sch" id="schA"><span>Scheme A · 10/30/60</span><b id="gradeA">–</b></div><div class="sch" id="schB"><span>Scheme B · 10/10/80</span><b id="gradeB">–</b></div></div>
+<div class="need" id="need" aria-live="polite"></div>
+<p class="muted" style="margin:0;font-size:14px">Scheme B rewards a strong final: a weak midterm can be outweighed by doing very well at the end, but the final then counts 80%.</p>
+</div>
+</div>
+</section>
+</main>
+</div></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

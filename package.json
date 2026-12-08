@@ -1,0 +1,27 @@
+{
+  "name": "math205-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MATH 205 (Calculus II) study workspace: lectures, exercises, visual labs, formula sheet.",
+  "scripts": {
+    "mathjax": "node scripts/copy-mathjax.mjs",
+    "predev": "npm run mathjax",
+    "dev": "vite",
+    "prebuild": "npm run mathjax",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:all": "vitest run && playwright test"
+  },
+  "dependencies": {
+    "mathjax": "3.2.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "jsdom": "25.0.1",
+    "vite": "5.4.11",
+    "vitest": "2.1.8"
+  }
+}

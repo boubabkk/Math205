@@ -1,0 +1,754 @@
+<template id="lec-5.1">
+<p class="lead">Calculus II starts with one question: how do you find the area of a region with a curved edge? You can't use a formula from geometry, so you approximate the region with rectangles and make the rectangles thinner and thinner.</p>
+<h3>Cutting the region into rectangles</h3>
+<p>Take a function \(f\) on an interval \([a,b]\). Cut \([a,b]\) into \(n\) pieces of equal width</p>
+\[\Delta x=\frac{b-a}{n},\qquad x_k=a+k\,\Delta x\quad(k=0,1,\dots,n).\]
+<p>On each piece, build a rectangle of width \(\Delta x\). Its height is the value of \(f\) at some point of that piece. Where you take that point gives you the different rules:</p>
+<div class="box def"><b>Three standard estimates</b>
+<ul>
+<li><b>Left sum</b> \(L_n\): height \(f(x_{k-1})\), the left end of each piece.</li>
+<li><b>Right sum</b> \(R_n\): height \(f(x_k)\), the right end.</li>
+<li><b>Midpoint sum</b> \(M_n\): height \(f\!\left(\frac{x_{k-1}+x_k}{2}\right)\), the middle. Usually the most accurate of the three.</li>
+</ul>
+In every case, estimate \(=\) (sum of heights) \(\times\,\Delta x\).</div>
+<p>An <b>upper sum</b> uses the largest value of \(f\) on each piece (always too big); a <b>lower sum</b> uses the smallest (always too small). The true area is trapped between them.</p>
+<div class="box key"><b>Quick rule</b> If \(f\) is <b>increasing</b>, the left sum is a lower sum (underestimate) and the right sum is an upper sum (overestimate). If \(f\) is <b>decreasing</b>, it's the other way around.</div>
+<div class="box ex"><b>Example 1</b> Estimate the area under \(f(x)=x^2\) on \([0,1]\) with \(n=4\) rectangles, using left, right and midpoint sums.
+<details><summary>Show solution</summary>
+<p>\(\Delta x=\tfrac14\). Points: \(0,\tfrac14,\tfrac12,\tfrac34,1\).</p>
+<p>\(L_4=\tfrac14\left(0+\tfrac1{16}+\tfrac4{16}+\tfrac9{16}\right)=\tfrac{14}{64}=0.21875\)</p>
+<p>\(R_4=\tfrac14\left(\tfrac1{16}+\tfrac4{16}+\tfrac9{16}+1\right)=\tfrac{30}{64}=0.46875\)</p>
+<p>Midpoints \(\tfrac18,\tfrac38,\tfrac58,\tfrac78\): \(M_4=\tfrac14\cdot\tfrac{1+9+25+49}{64}=\tfrac{84}{256}=0.328125\)</p>
+<p>The exact area is \(\tfrac13\approx0.3333\) (you'll prove it in 5.2). The midpoint sum is much closer than either end.</p>
+</details></div>
+<h3>The same idea in other problems</h3>
+<p><b>Distance from velocity.</b> If a car moves with velocity \(v(t)\ge0\), the distance covered during a short time \(\Delta t\) is about \(v(t)\,\Delta t\). Add these up: distance \(\approx\sum v(t_k)\Delta t\), which is the area under the velocity graph.</p>
+<p><b>Average value.</b> The average of \(f\) on \([a,b]\) is about \(\frac1n\sum f(c_k)=\frac{1}{b-a}\sum f(c_k)\Delta x\), that is, area divided by width.</p>
+<div class="box ex"><b>Example 2</b> A car's velocity (m/s) every 2 seconds is 0, 4, 8, 10, 11. Estimate the distance covered in the 8 seconds with a right sum.
+<details><summary>Show solution</summary><p>\(\Delta t=2\). Right sum \(=2(4+8+10+11)=66\) m. (The left sum gives \(2(0+4+8+10)=44\) m. The car speeds up, so the true distance is between 44 and 66 m.)</p></details></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>Forgetting to multiply by \(\Delta x\).</li><li>Using \(n+1\) heights. With \(n\) rectangles you add exactly \(n\) heights.</li><li>Mixing up which end is "left" when the interval doesn't start at 0.</li></ul></div>
+</template>
+
+<template id="lec-5.2">
+<p class="lead">Sigma notation is shorthand for long sums. With it, and three formulas for sums of powers, you can turn "infinitely many rectangles" into an exact number.</p>
+<h3>Sigma notation</h3>
+\[\sum_{k=1}^{n}a_k=a_1+a_2+\cdots+a_n\]
+<p>\(k\) is the <b>index</b>; it runs from the lower limit to the upper limit. The letter doesn't matter: \(\sum_{k=1}^n k^2=\sum_{i=1}^n i^2\).</p>
+<div class="box thm"><b>Rules</b>
+\[\sum(a_k\pm b_k)=\sum a_k\pm\sum b_k,\qquad \sum c\,a_k=c\sum a_k,\qquad \sum_{k=1}^{n}c=n\,c\]
+</div>
+<div class="box thm"><b>Sums of powers (memorize)</b>
+\[\sum_{k=1}^{n}k=\frac{n(n+1)}{2},\qquad \sum_{k=1}^{n}k^2=\frac{n(n+1)(2n+1)}{6},\qquad \sum_{k=1}^{n}k^3=\left(\frac{n(n+1)}{2}\right)^2\]
+</div>
+<div class="box ex"><b>Example 1</b> Find \(\displaystyle\sum_{k=1}^{n}(3k^2-2k)\).
+<details><summary>Show solution</summary>
+<p>Split and pull out constants: \(3\sum k^2-2\sum k=3\cdot\frac{n(n+1)(2n+1)}{6}-2\cdot\frac{n(n+1)}{2}\)</p>
+<p>\(=\frac{n(n+1)(2n+1)}{2}-n(n+1)=\frac{n(n+1)(2n-1)}{2}\).</p>
+<p>Check with \(n=1\): the sum is \(3-2=1\) and the formula gives \(\frac{1\cdot2\cdot1}{2}=1\). ✓</p>
+</details></div>
+<h3>Riemann sums</h3>
+<p>Cut \([a,b]\) into pieces (a <b>partition</b> \(P\)), possibly of different widths \(\Delta x_k\). Pick any point \(c_k\) in each piece. The <b>Riemann sum</b> is</p>
+\[S_P=\sum_{k=1}^{n}f(c_k)\,\Delta x_k .\]
+<p>The <b>norm</b> \(\|P\|\) is the width of the widest piece. Making \(\|P\|\to0\) means every piece gets thin.</p>
+<div class="box ex"><b>Example 2</b> Find the exact area under \(y=x^2\) on \([0,1]\) as a limit of right sums.
+<details><summary>Show solution</summary>
+<p>\(\Delta x=\frac1n\), right endpoints \(x_k=\frac kn\).</p>
+<p>\(R_n=\sum_{k=1}^{n}\left(\frac kn\right)^2\frac1n=\frac{1}{n^3}\sum_{k=1}^{n}k^2=\frac{1}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}=\frac{2n^2+3n+1}{6n^2}\).</p>
+<p>As \(n\to\infty\): \(R_n\to\frac{2}{6}=\frac13\). The area is exactly \(\tfrac13\).</p>
+</details></div>
+<div class="box key"><b>Recipe for "area as a limit"</b>
+<ol class="steps"><li>\(\Delta x=\frac{b-a}{n}\), \(x_k=a+k\Delta x\).</li><li>Write \(\sum f(x_k)\Delta x\) and expand \(f(x_k)\) as a polynomial in \(k\).</li><li>Use the sum formulas to remove the \(\sum\).</li><li>Take \(\lim_{n\to\infty}\): keep only the highest powers of \(n\).</li></ol></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>\(\sum_{k=1}^n 5=5\) is wrong: it's \(5n\).</li><li>\(\sum k^2\ne\left(\sum k\right)^2\).</li><li>Pulling \(n\) out of the sum is fine (it doesn't change with \(k\)); pulling \(k\) out is not.</li></ul></div>
+</template>
+
+<template id="lec-5.3">
+<p class="lead">The definite integral is the exact value that Riemann sums approach. It measures <b>net signed area</b>: area above the x-axis counts plus, area below counts minus.</p>
+<div class="box def"><b>Definition</b>
+\[\int_a^b f(x)\,dx=\lim_{\|P\|\to0}\sum_{k=1}^{n}f(c_k)\,\Delta x_k\]
+If this limit exists (and is the same for every choice of \(c_k\)), \(f\) is <b>integrable</b> on \([a,b]\). Every continuous function is integrable, and so is a function with finitely many jumps.</div>
+<p>\(a\) and \(b\) are the limits of integration, \(f\) is the integrand, and \(x\) is a dummy variable: \(\int_a^b f(x)\,dx=\int_a^b f(t)\,dt\).</p>
+<h3>Properties</h3>
+<div class="box thm"><b>Rules for definite integrals</b>
+<ul>
+<li>Order: \(\int_b^a f=-\int_a^b f\), and \(\int_a^a f=0\).</li>
+<li>Constant multiple and sum: \(\int_a^b (kf\pm g)=k\int_a^b f\pm\int_a^b g\).</li>
+<li>Additivity: \(\int_a^b f+\int_b^c f=\int_a^c f\).</li>
+<li>Max–min inequality: \((\min f)(b-a)\le\int_a^b f\le(\max f)(b-a)\).</li>
+<li>Domination: if \(f\ge g\) on \([a,b]\), then \(\int_a^b f\ge\int_a^b g\).</li>
+</ul></div>
+<div class="box ex"><b>Example 1</b> Given \(\int_1^4 f=5\) and \(\int_1^2 f=2\), find \(\int_2^4 f\), \(\int_4^2 f\) and \(\int_1^4 (3f-1)\,dx\).
+<details><summary>Show solution</summary>
+<p>Additivity: \(\int_2^4 f=5-2=3\). Reversing: \(\int_4^2 f=-3\).</p>
+<p>\(\int_1^4(3f-1)=3(5)-\int_1^4 1\,dx=15-3=12\).</p></details></div>
+<h3>Using geometry</h3>
+<p>If the region is a shape you know (triangle, rectangle, part of a circle), use the area formula directly.</p>
+<div class="box ex"><b>Example 2</b> Evaluate \(\int_{-2}^{2}\sqrt{4-x^2}\,dx\) and \(\int_{0}^{3}(x-1)\,dx\).
+<details><summary>Show solution</summary>
+<p>\(y=\sqrt{4-x^2}\) is the top half of the circle of radius 2. Area \(=\tfrac12\pi(2)^2=2\pi\).</p>
+<p>\(y=x-1\) on \([0,3]\): a triangle below the axis from 0 to 1 (area \(\tfrac12\)) and a triangle above from 1 to 3 (area \(2\)). Net: \(2-\tfrac12=\tfrac32\).</p></details></div>
+<div class="box thm"><b>Three integrals worth knowing</b>
+\[\int_a^b c\,dx=c(b-a),\qquad\int_a^b x\,dx=\frac{b^2-a^2}{2},\qquad\int_a^b x^2\,dx=\frac{b^3-a^3}{3}\]</div>
+<h3>Average value</h3>
+<div class="box def"><b>Average value of \(f\) on \([a,b]\)</b>
+\[\operatorname{av}(f)=\frac{1}{b-a}\int_a^b f(x)\,dx\]</div>
+<p>Picture a rectangle of width \(b-a\) with the same area as the region: its height is the average value.</p>
+<div class="box ex"><b>Example 3</b> Average value of \(f(x)=\sqrt{4-x^2}\) on \([-2,2]\)?
+<details><summary>Show solution</summary><p>\(\frac{1}{4}\cdot2\pi=\frac{\pi}{2}\approx1.571\).</p></details></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>"Integral" and "area" are not the same thing. The integral subtracts the parts below the axis; area doesn't.</li><li>Forgetting the \(\frac{1}{b-a}\) in the average value.</li></ul></div>
+</template>
+
+<template id="lec-4.8">
+<p class="lead">Integration runs differentiation backwards. Before the Fundamental Theorem, you need to be fast at finding a function whose derivative is given.</p>
+<div class="box def"><b>Antiderivative</b> \(F\) is an antiderivative of \(f\) on an interval if \(F'(x)=f(x)\) there. If \(F\) is one antiderivative, <b>all</b> of them are \(F(x)+C\). We write
+\[\int f(x)\,dx=F(x)+C\qquad\text{(the indefinite integral).}\]</div>
+<p>Why "+C"? Constants have derivative 0, so \(x^2\), \(x^2+5\) and \(x^2-\pi\) all have derivative \(2x\). The Mean Value Theorem shows these are the only ones.</p>
+<h3>The table (read each derivative rule backwards)</h3>
+<div class="tbl"><table>
+<tr><th>Function</th><th>Antiderivative</th></tr>
+<tr><td>\(x^n\ (n\ne-1)\)</td><td>\(\dfrac{x^{n+1}}{n+1}+C\)</td></tr>
+<tr><td>\(\dfrac1x\)</td><td>\(\ln|x|+C\)</td></tr>
+<tr><td>\(e^{kx}\)</td><td>\(\dfrac{1}{k}e^{kx}+C\)</td></tr>
+<tr><td>\(a^{x}\)</td><td>\(\dfrac{a^x}{\ln a}+C\)</td></tr>
+<tr><td>\(\sin kx\)</td><td>\(-\dfrac1k\cos kx+C\)</td></tr>
+<tr><td>\(\cos kx\)</td><td>\(\dfrac1k\sin kx+C\)</td></tr>
+<tr><td>\(\sec^2 kx\)</td><td>\(\dfrac1k\tan kx+C\)</td></tr>
+<tr><td>\(\csc^2 kx\)</td><td>\(-\dfrac1k\cot kx+C\)</td></tr>
+<tr><td>\(\sec kx\tan kx\)</td><td>\(\dfrac1k\sec kx+C\)</td></tr>
+<tr><td>\(\csc kx\cot kx\)</td><td>\(-\dfrac1k\csc kx+C\)</td></tr>
+<tr><td>\(\dfrac{1}{\sqrt{1-k^2x^2}}\)</td><td>\(\dfrac1k\sin^{-1}kx+C\)</td></tr>
+<tr><td>\(\dfrac{1}{1+k^2x^2}\)</td><td>\(\dfrac1k\tan^{-1}kx+C\)</td></tr>
+<tr><td>\(\dfrac{1}{x\sqrt{k^2x^2-1}}\)</td><td>\(\sec^{-1}kx+C\quad(kx\gt1)\)</td></tr>
+</table></div>
+<p>Linearity: \(\int(af+bg)\,dx=a\int f\,dx+b\int g\,dx\). There is <b>no</b> product rule or quotient rule for integrals; those need the techniques of Chapter 8.</p>
+<div class="box ex"><b>Example 1</b> Find \(\displaystyle\int\left(3\sqrt{x}-\frac{4}{x^2}+\frac{2}{x}+\cos 3x\right)dx\).
+<details><summary>Show solution</summary>
+<p>Rewrite as powers: \(3x^{1/2}-4x^{-2}+2x^{-1}+\cos3x\).</p>
+<p>\(=3\cdot\frac{x^{3/2}}{3/2}-4\cdot\frac{x^{-1}}{-1}+2\ln|x|+\frac{\sin3x}{3}+C=2x^{3/2}+\frac4x+2\ln|x|+\frac{\sin 3x}{3}+C\).</p>
+<p>Always check: differentiate your answer and you should get the integrand back.</p></details></div>
+<h3>Initial value problems</h3>
+<p>A <b>differential equation</b> \(\frac{dy}{dx}=f(x)\) with an <b>initial condition</b> \(y(x_0)=y_0\) has exactly one solution: integrate, then use the condition to find \(C\).</p>
+<div class="box ex"><b>Example 2</b> Solve \(\frac{dy}{dx}=3x^2-4x+1\), \(y(1)=5\).
+<details><summary>Show solution</summary><p>\(y=x^3-2x^2+x+C\). Then \(y(1)=1-2+1+C=C=5\). So \(y=x^3-2x^2+x+5\).</p></details></div>
+<div class="box ex"><b>Example 3 (motion)</b> A ball is thrown up at 48 ft/s from the ground. Acceleration is \(-32\) ft/s². When does it reach its highest point, and how high is it?
+<details><summary>Show solution</summary>
+<p>\(v(t)=\int-32\,dt=-32t+C_1\), \(v(0)=48\Rightarrow v=-32t+48\).</p>
+<p>\(s(t)=\int v\,dt=-16t^2+48t+C_2\), \(s(0)=0\Rightarrow s=-16t^2+48t\).</p>
+<p>Top when \(v=0\): \(t=1.5\) s, height \(s(1.5)=-36+72=36\) ft.</p></details></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>Forgetting \(+C\) (you lose marks for it on exams).</li><li>\(\int x^{-1}dx\) is not \(\frac{x^0}{0}\): it's \(\ln|x|\).</li><li>Sign errors: the antiderivative of \(\sin x\) is \(-\cos x\).</li><li>\(\int\frac{1}{x^2}dx=-\frac1x+C\), not \(\ln x^2\).</li></ul></div>
+</template>
+
+<template id="lec-5.4">
+<p class="lead">The Fundamental Theorem of Calculus (FTC) connects the two halves of calculus: integrating and differentiating undo each other. It's why you can compute integrals with antiderivatives instead of limits of sums.</p>
+<div class="box thm"><b>Mean Value Theorem for integrals</b> If \(f\) is continuous on \([a,b]\), there is a point \(c\) in \([a,b]\) where \(f(c)\) equals the average value:
+\[f(c)=\frac{1}{b-a}\int_a^b f(x)\,dx.\]</div>
+<div class="box thm"><b>FTC, part 1</b> If \(f\) is continuous on \([a,b]\), then \(F(x)=\int_a^x f(t)\,dt\) is differentiable and
+\[\frac{d}{dx}\int_a^x f(t)\,dt=f(x).\]</div>
+<p>In words: the rate at which the area grows is the height of the curve at the moving edge. Open the <b>Fundamental Theorem lab</b> to see this.</p>
+<div class="box key"><b>With the chain rule</b>
+\[\frac{d}{dx}\int_a^{u(x)}f(t)\,dt=f(u(x))\,u'(x)\]\[\frac{d}{dx}\int_{v(x)}^{u(x)}f(t)\,dt=f(u(x))u'(x)-f(v(x))v'(x)\]</div>
+<div class="box ex"><b>Example 1</b> Find \(\dfrac{dy}{dx}\) for (a) \(y=\int_1^{x^2}\cos t\,dt\), (b) \(y=\int_x^{5}\sqrt{1+t^3}\,dt\), (c) \(y=\int_{2x}^{x^3}e^{t^2}\,dt\).
+<details><summary>Show solution</summary>
+<p>(a) \(\cos(x^2)\cdot2x\).</p>
+<p>(b) Flip the limits: \(y=-\int_5^x\sqrt{1+t^3}\,dt\), so \(y'=-\sqrt{1+x^3}\).</p>
+<p>(c) \(e^{x^6}\cdot3x^2-e^{4x^2}\cdot2\).</p></details></div>
+<div class="box thm"><b>FTC, part 2 (the evaluation theorem)</b> If \(f\) is continuous on \([a,b]\) and \(F\) is any antiderivative of \(f\),
+\[\int_a^b f(x)\,dx=F(b)-F(a)=\Big[F(x)\Big]_a^b.\]</div>
+<p>The \(+C\) cancels, so you can drop it for definite integrals.</p>
+<div class="box ex"><b>Example 2</b> Evaluate \(\int_0^{\pi}\sin x\,dx\) and \(\int_1^{4}\left(\frac{3}{2}\sqrt x-\frac{4}{x^2}\right)dx\).
+<details><summary>Show solution</summary>
+<p>\(\big[-\cos x\big]_0^{\pi}=-\cos\pi+\cos0=1+1=2\).</p>
+<p>\(\big[x^{3/2}+\tfrac4x\big]_1^4=(8+1)-(1+4)=4\).</p></details></div>
+<div class="box thm"><b>Net change theorem</b> \(\int_a^b F'(x)\,dx=F(b)-F(a)\): integrating a rate of change gives the total change. Integrating velocity gives displacement; integrating \(|v|\) gives distance travelled.</div>
+<h3>Total area vs integral</h3>
+<p>To find the <b>total area</b> between \(y=f(x)\) and the x-axis:</p>
+<ol class="steps"><li>Find the zeros of \(f\) in \([a,b]\).</li><li>Split the interval at those zeros.</li><li>Integrate over each piece and add the <b>absolute values</b>.</li></ol>
+<div class="box ex"><b>Example 3</b> Find the total area between \(f(x)=x^3-x^2-2x\) and the x-axis on \([-1,2]\).
+<details><summary>Show solution</summary>
+<p>Zeros: \(x(x-2)(x+1)=0\Rightarrow x=-1,0,2\). Antiderivative \(F=\frac{x^4}{4}-\frac{x^3}{3}-x^2\).</p>
+<p>\(\int_{-1}^0 f=F(0)-F(-1)=0-\left(\tfrac14+\tfrac13-1\right)=\tfrac5{12}\).</p>
+<p>\(\int_0^2 f=F(2)-F(0)=4-\tfrac83-4=-\tfrac83\).</p>
+<p>Total area \(=\tfrac5{12}+\tfrac83=\tfrac{37}{12}\). (The integral over \([-1,2]\) would give \(\tfrac{5}{12}-\tfrac{8}{3}=-\tfrac94\), which is not an area.)</p></details></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>In FTC1 the variable inside must be the dummy \(t\); the answer is in \(x\).</li><li>Forgetting \(u'(x)\) when the upper limit is not just \(x\).</li><li>Using FTC2 on a function that isn't continuous on \([a,b]\), for example \(\int_{-1}^1\frac{dx}{x^2}\). That's an improper integral (8.8).</li></ul></div>
+</template>
+
+<template id="lec-5.5">
+<p class="lead">Substitution reverses the chain rule. It's the technique you'll use most in this course: look for a function and its derivative sitting together in the integrand.</p>
+<div class="box thm"><b>Substitution rule</b> If \(u=g(x)\), then \(du=g'(x)\,dx\) and
+\[\int f(g(x))\,g'(x)\,dx=\int f(u)\,du.\]</div>
+<div class="box key"><b>Steps</b>
+<ol class="steps"><li>Pick \(u\): usually the "inside" of something (inside a power, a root, a trig function, an exponent, a denominator).</li><li>Compute \(du=u'(x)\,dx\) and solve for what's in the integrand (often \(x\,dx=\tfrac12du\) and so on).</li><li>Rewrite <b>everything</b> in \(u\). No \(x\) may be left over.</li><li>Integrate in \(u\).</li><li>Put \(x\) back.</li></ol></div>
+<div class="box ex"><b>Example 1</b> \(\displaystyle\int 2x\,(x^2+1)^5\,dx\)
+<details><summary>Show solution</summary><p>\(u=x^2+1\), \(du=2x\,dx\). \(\int u^5\,du=\frac{u^6}{6}+C=\frac{(x^2+1)^6}{6}+C\).</p></details></div>
+<div class="box ex"><b>Example 2</b> \(\displaystyle\int\cos(7\theta+3)\,d\theta\)
+<details><summary>Show solution</summary><p>\(u=7\theta+3\), \(d\theta=\frac{du}{7}\). \(\frac17\int\cos u\,du=\frac17\sin(7\theta+3)+C\).</p></details></div>
+<div class="box ex"><b>Example 3 (leftover \(x\))</b> \(\displaystyle\int x\sqrt{2x+1}\,dx\)
+<details><summary>Show solution</summary>
+<p>\(u=2x+1\), so \(x=\frac{u-1}{2}\) and \(dx=\frac{du}{2}\).</p>
+<p>\(\int\frac{u-1}{2}\,u^{1/2}\,\frac{du}{2}=\frac14\int\left(u^{3/2}-u^{1/2}\right)du=\frac14\left(\frac25u^{5/2}-\frac23u^{3/2}\right)+C\)</p>
+<p>\(=\frac{(2x+1)^{5/2}}{10}-\frac{(2x+1)^{3/2}}{6}+C\).</p></details></div>
+<div class="box ex"><b>Example 4</b> \(\displaystyle\int\tan x\,dx\) and \(\displaystyle\int\frac{e^x}{1+e^{2x}}\,dx\)
+<details><summary>Show solution</summary>
+<p>\(\tan x=\frac{\sin x}{\cos x}\). \(u=\cos x\), \(du=-\sin x\,dx\): \(-\int\frac{du}{u}=-\ln|\cos x|+C=\ln|\sec x|+C\).</p>
+<p>\(u=e^x\), \(du=e^x\,dx\): \(\int\frac{du}{1+u^2}=\tan^{-1}(e^x)+C\).</p></details></div>
+<div class="box key"><b>Patterns to spot</b>
+<ul><li>\(\int\frac{g'(x)}{g(x)}dx=\ln|g(x)|+C\) (top is the derivative of the bottom).</li><li>\(\int g'(x)e^{g(x)}dx=e^{g(x)}+C\).</li><li>A linear inside \(ax+b\): just divide by \(a\).</li></ul></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>Leaving a mix of \(x\) and \(u\) in the integral.</li><li>Forgetting the factor from \(du\) (the \(\tfrac17\) in Example 2).</li><li>Substitution only works if the leftover matches \(du\) up to a <b>constant</b>. \(\int e^{x^2}dx\) has no \(x\) to go with \(2x\,dx\), so it can't be done this way.</li></ul></div>
+</template>
+
+<template id="lec-5.6">
+<p class="lead">Two things in this section: substitution in definite integrals (change the limits too), and the area between two curves, one of the most common exam questions.</p>
+<div class="box thm"><b>Substitution in definite integrals</b> If \(u=g(x)\),
+\[\int_a^b f(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du.\]
+Change the limits to \(u\)-values and you never need to go back to \(x\).</div>
+<div class="box ex"><b>Example 1</b> \(\displaystyle\int_{-1}^{1}3x^2\sqrt{x^3+1}\,dx\)
+<details><summary>Show solution</summary>
+<p>\(u=x^3+1\), \(du=3x^2dx\). Limits: \(x=-1\Rightarrow u=0\); \(x=1\Rightarrow u=2\).</p>
+<p>\(\int_0^2u^{1/2}du=\frac23\left[u^{3/2}\right]_0^2=\frac23\cdot2\sqrt2=\frac{4\sqrt2}{3}\).</p></details></div>
+<div class="box thm"><b>Even and odd functions on \([-a,a]\)</b>
+<ul><li>Even (\(f(-x)=f(x)\)): \(\int_{-a}^{a}f=2\int_0^af\).</li><li>Odd (\(f(-x)=-f(x)\)): \(\int_{-a}^{a}f=0\).</li></ul></div>
+<div class="box ex"><b>Example 2</b> \(\displaystyle\int_{-\pi/2}^{\pi/2}x^3\cos x\,dx\)
+<details><summary>Show solution</summary><p>\(x^3\) is odd and \(\cos x\) is even, so the product is odd. The answer is \(0\), no computation needed.</p></details></div>
+<h3>Area between curves</h3>
+<div class="box def"><b>Formula</b> If \(f(x)\ge g(x)\) on \([a,b]\),
+\[A=\int_a^b\big[f(x)-g(x)\big]\,dx=\int_a^b(\text{top}-\text{bottom})\,dx.\]</div>
+<div class="box key"><b>Steps</b>
+<ol class="steps"><li>Sketch both curves.</li><li>Find where they meet (set them equal). Those are usually the limits.</li><li>Decide which is on top (test a point in between).</li><li>Integrate top − bottom. If they cross inside the interval, split there.</li></ol></div>
+<div class="box ex"><b>Example 3</b> Area between \(y=2-x^2\) and \(y=-x\).
+<details><summary>Show solution</summary>
+<p>\(2-x^2=-x\Rightarrow x^2-x-2=0\Rightarrow x=-1,\ 2\). At \(x=0\): \(2\gt0\), so the parabola is on top.</p>
+<p>\(A=\int_{-1}^{2}(2-x^2+x)\,dx=\left[2x-\frac{x^3}{3}+\frac{x^2}{2}\right]_{-1}^{2}=\frac{10}{3}-\left(-\frac76\right)=\frac92\).</p></details></div>
+<h3>Integrating with respect to y</h3>
+<p>If the region is easier to describe left-to-right (curves given as \(x=\dots\)), use horizontal strips:</p>
+\[A=\int_c^d(\text{right}-\text{left})\,dy.\]
+<div class="box ex"><b>Example 4</b> Area between \(x=y^2\) and \(x=y+2\).
+<details><summary>Show solution</summary>
+<p>\(y^2=y+2\Rightarrow y=-1,2\). The line is to the right.</p>
+<p>\(A=\int_{-1}^2(y+2-y^2)\,dy=\frac92\). Doing it in \(x\) would need two integrals, because the bottom curve changes at \(x=1\).</p></details></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>Changing the variable but keeping the old \(x\)-limits.</li><li>Subtracting bottom − top (negative area means you swapped them).</li><li>Not splitting when the curves cross inside the interval.</li></ul></div>
+</template>
+
+<template id="lec-8.1">
+<p class="lead">Chapter 8 is about integrals that don't match the table right away. Section 8.1 is a toolbox of algebra moves that turn a hard integrand into one you know.</p>
+<div class="box key"><b>Algebra moves</b>
+<ol class="steps">
+<li><b>Substitution</b> to simplify.</li>
+<li><b>Complete the square</b> under a root or in a quadratic denominator.</li>
+<li><b>Use a trig identity</b>.</li>
+<li><b>Get rid of a square root</b> with an identity.</li>
+<li><b>Long division</b> when the top's degree is at least the bottom's.</li>
+<li><b>Split a fraction</b> into separate terms.</li>
+<li><b>Multiply by a form of 1</b> (like \(\frac{\sec x+\tan x}{\sec x+\tan x}\)).</li>
+</ol></div>
+<div class="box ex"><b>Example 1 (complete the square)</b> \(\displaystyle\int\frac{dx}{\sqrt{8x-x^2}}\)
+<details><summary>Show solution</summary>
+<p>\(8x-x^2=-(x^2-8x+16)+16=16-(x-4)^2\).</p>
+<p>\(u=x-4\): \(\int\frac{du}{\sqrt{16-u^2}}=\sin^{-1}\frac{u}{4}+C=\sin^{-1}\frac{x-4}{4}+C\).</p></details></div>
+<div class="box ex"><b>Example 2 (multiply by 1)</b> \(\displaystyle\int\sec x\,dx\)
+<details><summary>Show solution</summary>
+<p>\(\int\sec x\cdot\frac{\sec x+\tan x}{\sec x+\tan x}dx=\int\frac{\sec^2x+\sec x\tan x}{\sec x+\tan x}dx\).</p>
+<p>The top is the derivative of the bottom: \(=\ln|\sec x+\tan x|+C\). Similarly \(\int\csc x\,dx=-\ln|\csc x+\cot x|+C\).</p></details></div>
+<div class="box ex"><b>Example 3 (long division)</b> \(\displaystyle\int\frac{3x^2-7x}{3x+2}\,dx\)
+<details><summary>Show solution</summary>
+<p>\(3x^2-7x=(3x+2)(x-3)+6\), so the integrand is \(x-3+\frac{6}{3x+2}\).</p>
+<p>\(=\frac{x^2}{2}-3x+2\ln|3x+2|+C\).</p></details></div>
+<div class="box ex"><b>Example 4 (split the fraction)</b> \(\displaystyle\int\frac{3x+2}{\sqrt{1-x^2}}\,dx\)
+<details><summary>Show solution</summary>
+<p>\(3\int\frac{x\,dx}{\sqrt{1-x^2}}+2\int\frac{dx}{\sqrt{1-x^2}}=-3\sqrt{1-x^2}+2\sin^{-1}x+C\)</p>
+<p>(first part with \(u=1-x^2\)).</p></details></div>
+<div class="box ex"><b>Example 5 (remove a root)</b> \(\displaystyle\int_0^{\pi/4}\sqrt{1+\cos4x}\,dx\)
+<details><summary>Show solution</summary>
+<p>\(1+\cos2\theta=2\cos^2\theta\) with \(\theta=2x\): \(\sqrt{1+\cos4x}=\sqrt2\,|\cos2x|=\sqrt2\cos2x\) on \([0,\pi/4]\).</p>
+<p>\(\sqrt2\left[\frac{\sin2x}{2}\right]_0^{\pi/4}=\frac{\sqrt2}{2}\).</p></details></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>\(\frac{1}{a+b}\ne\frac1a+\frac1b\): you can split the <b>top</b> of a fraction, never the bottom.</li><li>\(\sqrt{\cos^2\theta}=|\cos\theta|\), not always \(\cos\theta\).</li></ul></div>
+</template>
+
+<template id="lec-8.2">
+<p class="lead">Integration by parts reverses the product rule. Use it when the integrand is a product of two different kinds of function, such as \(x\cos x\), \(x^2e^x\) or \(\ln x\).</p>
+<div class="box thm"><b>Integration by parts</b>
+\[\int u\,dv=uv-\int v\,du,\qquad\int_a^b u\,dv=\Big[uv\Big]_a^b-\int_a^b v\,du.\]
+Where it comes from: \((uv)'=u'v+uv'\); integrate both sides and rearrange.</div>
+<div class="box key"><b>Choosing \(u\): LIATE</b> Pick \(u\) as the first type in this list:
+<b>L</b>ogarithmic, <b>I</b>nverse trig, <b>A</b>lgebraic (powers of \(x\)), <b>T</b>rig, <b>E</b>xponential. Everything else is \(dv\). The goal: \(u\) gets simpler when differentiated and \(dv\) is easy to integrate.</div>
+<div class="box ex"><b>Example 1</b> \(\displaystyle\int x\cos x\,dx\)
+<details><summary>Show solution</summary>
+<p>\(u=x\), \(dv=\cos x\,dx\). Then \(du=dx\), \(v=\sin x\).</p>
+<p>\(x\sin x-\int\sin x\,dx=x\sin x+\cos x+C\).</p></details></div>
+<div class="box ex"><b>Example 2 (\(dv=dx\))</b> \(\displaystyle\int\ln x\,dx\)
+<details><summary>Show solution</summary>
+<p>\(u=\ln x\), \(dv=dx\): \(du=\frac{dx}{x}\), \(v=x\).</p>
+<p>\(x\ln x-\int x\cdot\frac1x\,dx=x\ln x-x+C\). The same trick works for \(\int\tan^{-1}x\,dx\) and \(\int\sin^{-1}x\,dx\).</p></details></div>
+<div class="box ex"><b>Example 3 (repeated)</b> \(\displaystyle\int x^2e^x\,dx\)
+<details><summary>Show solution</summary>
+<p>\(u=x^2\), \(dv=e^xdx\): \(x^2e^x-\int2xe^x\,dx\).</p>
+<p>Again with \(u=2x\): \(\int2xe^xdx=2xe^x-2e^x\).</p>
+<p>Total: \(x^2e^x-2xe^x+2e^x+C\)</p><p>\(=e^x(x^2-2x+2)+C\).</p>
+<p><b>Tabular shortcut:</b> list derivatives of \(x^2\) (\(x^2,2x,2,0\)) and integrals of \(e^x\) (\(e^x,e^x,e^x\)); multiply along diagonals with signs \(+,-,+\).</p></details></div>
+<div class="box ex"><b>Example 4 (solve for the integral)</b> \(\displaystyle\int e^x\cos x\,dx\)
+<details><summary>Show solution</summary>
+<p>Call it \(I\). Parts with \(u=\cos x\): \(I=e^x\cos x+\int e^x\sin x\,dx\).</p>
+<p>Parts again with \(u=\sin x\): \(\int e^x\sin x\,dx=e^x\sin x-I\).</p>
+<p>So \(I=e^x\cos x+e^x\sin x-I\),</p><p>\(2I=e^x(\sin x+\cos x)\),</p><p>\(I=\frac{e^x(\sin x+\cos x)}{2}+C\).</p></details></div>
+<div class="box ex"><b>Example 5 (definite)</b> \(\displaystyle\int_0^4xe^{-x}\,dx\)
+<details><summary>Show solution</summary>
+<p>\(u=x\), \(v=-e^{-x}\):</p><p>\(\big[-xe^{-x}\big]_0^4+\int_0^4e^{-x}dx=-4e^{-4}+\big[-e^{-x}\big]_0^4\)</p><p>\(=-4e^{-4}-e^{-4}+1=1-5e^{-4}\approx0.908\).</p></details></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>Choosing \(u=e^x\) in \(\int xe^x\,dx\): the new integral \(\int\frac{x^2}{2}e^x\,dx\) is harder. If things get worse, swap.</li><li>Sign errors in \(-\int v\,du\), especially with repeated parts.</li><li>In definite integrals, evaluating \(uv\) at the limits and forgetting the \(\int v\,du\) part.</li></ul></div>
+</template>
+
+<template id="lec-8.3">
+<p class="lead">Integrals of powers of sines, cosines, tangents and secants. There's a recipe for each case, built on two identities: \(\sin^2x+\cos^2x=1\) and \(1+\tan^2x=\sec^2x\).</p>
+<h3>\(\int\sin^m x\cos^n x\,dx\)</h3>
+<div class="box key"><b>Recipe</b>
+<ul>
+<li><b>\(m\) odd</b> (sine power odd): keep one \(\sin x\), turn the rest into cosines with \(\sin^2x=1-\cos^2x\), then \(u=\cos x\).</li>
+<li><b>\(n\) odd</b> (cosine power odd): keep one \(\cos x\), turn the rest into sines with \(\cos^2x=1-\sin^2x\), then \(u=\sin x\).</li>
+<li><b>Both even</b>: use half-angle formulas
+\(\sin^2x=\frac{1-\cos2x}{2},\ \cos^2x=\frac{1+\cos2x}{2}\).</li>
+</ul></div>
+<div class="box ex"><b>Example 1</b> \(\displaystyle\int\sin^3x\cos^2x\,dx\)
+<details><summary>Show solution</summary>
+<p>\(\int(1-\cos^2x)\cos^2x\,\sin x\,dx\). \(u=\cos x\), \(du=-\sin x\,dx\):</p>
+<p>\(-\int(u^2-u^4)du=-\frac{u^3}{3}+\frac{u^5}{5}+C=-\frac{\cos^3x}{3}+\frac{\cos^5x}{5}+C\).</p></details></div>
+<div class="box ex"><b>Example 2</b> \(\displaystyle\int\cos^5x\,dx\)
+<details><summary>Show solution</summary>
+<p>\(\int(1-\sin^2x)^2\cos x\,dx\), \(u=\sin x\): \(\int(1-2u^2+u^4)du=\sin x-\frac23\sin^3x+\frac15\sin^5x+C\).</p></details></div>
+<div class="box ex"><b>Example 3 (both even)</b> \(\displaystyle\int\sin^2x\cos^2x\,dx\)
+<details><summary>Show solution</summary>
+<p>\(\sin x\cos x=\frac12\sin2x\), so the integrand is \(\frac14\sin^22x=\frac18(1-\cos4x)\).</p>
+<p>\(=\frac x8-\frac{\sin4x}{32}+C\).</p></details></div>
+<h3>Powers of tan and sec</h3>
+<div class="box key"><b>Useful facts</b>
+\[\int\tan x\,dx=\ln|\sec x|+C,\qquad\int\tan^2x\,dx=\tan x-x+C\]\[\int\sec x\,dx=\ln|\sec x+\tan x|+C\]
+<ul><li>Even power of \(\sec\): keep \(\sec^2x\), rest in \(\tan\) with \(\sec^2=1+\tan^2\), \(u=\tan x\).</li>
+<li>Odd power of \(\tan\) with some \(\sec\): keep \(\sec x\tan x\), rest in \(\sec\), \(u=\sec x\).</li>
+<li>Powers of \(\tan\) alone: peel off \(\tan^2x=\sec^2x-1\) repeatedly.</li></ul></div>
+<div class="box ex"><b>Example 4</b> \(\displaystyle\int\tan^4x\,dx\)
+<details><summary>Show solution</summary>
+<p>\(\tan^4x=\tan^2x(\sec^2x-1)=\tan^2x\sec^2x-\tan^2x\).</p>
+<p>\(\int\tan^2x\sec^2x\,dx=\frac{\tan^3x}{3}\) (\(u=\tan x\)); \(\int\tan^2x\,dx=\tan x-x\).</p>
+<p>Answer: \(\frac{\tan^3x}{3}-\tan x+x+C\).</p></details></div>
+<div class="box ex"><b>Example 5</b> \(\displaystyle\int\sec^3x\,dx\)
+<details><summary>Show solution</summary>
+<p>Parts with \(u=\sec x\), \(dv=\sec^2x\,dx\): \(I=\sec x\tan x-\int\sec x\tan^2x\,dx=\sec x\tan x-\int\sec x(\sec^2x-1)dx\).</p>
+<p>\(I=\sec x\tan x-I+\ln|\sec x+\tan x|\), so</p><p>\(I=\frac12\sec x\tan x+\frac12\ln|\sec x+\tan x|+C\). Worth memorizing.</p></details></div>
+<h3>Products like \(\sin mx\cos nx\)</h3>
+<div class="box thm"><b>Product-to-sum</b>
+\[\sin mx\sin nx=\tfrac12[\cos(m-n)x-\cos(m+n)x]\]
+\[\sin mx\cos nx=\tfrac12[\sin(m-n)x+\sin(m+n)x]\]
+\[\cos mx\cos nx=\tfrac12[\cos(m-n)x+\cos(m+n)x]\]</div>
+<div class="box ex"><b>Example 6</b> \(\displaystyle\int\sin3x\cos5x\,dx\)
+<details><summary>Show solution</summary>
+<p>\(\frac12\int[\sin(-2x)+\sin8x]dx=\frac12\left[\frac{\cos2x}{2}-\frac{\cos8x}{8}\right]+C=\frac{\cos2x}{4}-\frac{\cos8x}{16}+C\).</p></details></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>Using half-angle when a power is odd: it works but takes much longer.</li><li>\(\sin^2x\) means \((\sin x)^2\), not \(\sin(x^2)\).</li><li>Forgetting the minus sign from \(du=-\sin x\,dx\).</li></ul></div>
+</template>
+
+<template id="lec-8.4">
+<p class="lead">Trig substitution handles square roots of quadratics: \(\sqrt{a^2-x^2}\), \(\sqrt{a^2+x^2}\), \(\sqrt{x^2-a^2}\). You replace \(x\) with a trig function so the root becomes a single trig term, integrate, then convert back with a right triangle.</p>
+<div class="tbl"><table>
+<tr><th>Expression</th><th>Substitute</th><th>Identity used</th><th>Root becomes</th></tr>
+<tr><td>\(\sqrt{a^2-x^2}\)</td><td>\(x=a\sin\theta\)</td><td>\(1-\sin^2\theta=\cos^2\theta\)</td><td>\(a\cos\theta\)</td></tr>
+<tr><td>\(\sqrt{a^2+x^2}\)</td><td>\(x=a\tan\theta\)</td><td>\(1+\tan^2\theta=\sec^2\theta\)</td><td>\(a\sec\theta\)</td></tr>
+<tr><td>\(\sqrt{x^2-a^2}\)</td><td>\(x=a\sec\theta\)</td><td>\(\sec^2\theta-1=\tan^2\theta\)</td><td>\(a\tan\theta\)</td></tr>
+</table></div>
+<div class="box key"><b>Steps</b>
+<ol class="steps"><li>Match the form, write \(x\) and \(dx\) in \(\theta\).</li><li>Simplify the root (it becomes one trig term).</li><li>Integrate in \(\theta\) (often needs 8.3).</li><li>Draw a right triangle from the substitution (e.g. \(\sin\theta=\frac{x}{a}\): opposite \(x\), hypotenuse \(a\)) and read off every trig function in terms of \(x\).</li></ol></div>
+<div class="box ex"><b>Example 1</b> \(\displaystyle\int\frac{dx}{\sqrt{4+x^2}}\)
+<details><summary>Show solution</summary>
+<p>\(x=2\tan\theta\), \(dx=2\sec^2\theta\,d\theta\), \(\sqrt{4+x^2}=2\sec\theta\).</p>
+<p>\(\int\frac{2\sec^2\theta}{2\sec\theta}d\theta=\int\sec\theta\,d\theta=\ln|\sec\theta+\tan\theta|+C\).</p>
+<p>Triangle: \(\tan\theta=\frac x2\), hypotenuse \(\sqrt{4+x^2}\), so \(\sec\theta=\frac{\sqrt{4+x^2}}{2}\).</p>
+<p>Answer: \(\ln\left|\frac{\sqrt{4+x^2}+x}{2}\right|+C=\ln\left|\sqrt{4+x^2}+x\right|+C'\).</p></details></div>
+<div class="box ex"><b>Example 2</b> \(\displaystyle\int\frac{x^2}{\sqrt{9-x^2}}\,dx\)
+<details><summary>Show solution</summary>
+<p>\(x=3\sin\theta\), \(dx=3\cos\theta\,d\theta\), \(\sqrt{9-x^2}=3\cos\theta\).</p>
+<p>\(\int\frac{9\sin^2\theta\cdot3\cos\theta}{3\cos\theta}d\theta=9\int\sin^2\theta\,d\theta=\frac92(\theta-\sin\theta\cos\theta)+C\).</p>
+<p>Back to \(x\): \(\theta=\sin^{-1}\frac x3\), \(\sin\theta=\frac x3\), \(\cos\theta=\frac{\sqrt{9-x^2}}{3}\).</p>
+<p>Answer: \(\frac92\sin^{-1}\frac x3-\frac{x\sqrt{9-x^2}}{2}+C\).</p></details></div>
+<div class="box ex"><b>Example 3</b> \(\displaystyle\int\frac{dx}{\sqrt{25x^2-4}},\ x\gt\tfrac25\)
+<details><summary>Show solution</summary>
+<p>Rewrite \(\sqrt{25x^2-4}=5\sqrt{x^2-\frac{4}{25}}\). Let \(x=\frac25\sec\theta\), \(dx=\frac25\sec\theta\tan\theta\,d\theta\), \(\sqrt{25x^2-4}=2\tan\theta\).</p>
+<p>\(\int\frac{\frac25\sec\theta\tan\theta}{2\tan\theta}d\theta=\frac15\ln|\sec\theta+\tan\theta|+C\).</p>
+<p>\(\sec\theta=\frac{5x}{2}\), \(\tan\theta=\frac{\sqrt{25x^2-4}}{2}\): answer \(\frac15\ln\left|\frac{5x+\sqrt{25x^2-4}}{2}\right|+C\).</p></details></div>
+<div class="box key"><b>Before you substitute</b> Check whether a plain substitution works first: \(\int\frac{x\,dx}{\sqrt{9-x^2}}\) is just \(u=9-x^2\). If there's a quadratic like \(x^2+4x+8\), complete the square first: \((x+2)^2+4\).</div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>Forgetting to substitute \(dx\).</li><li>Leaving the answer in \(\theta\).</li><li>For definite integrals, either change the limits to \(\theta\) values or go back to \(x\); don't mix them.</li></ul></div>
+</template>
+
+<template id="lec-8.5">
+<p class="lead">Partial fractions split a rational function (polynomial ÷ polynomial) into simple pieces you can integrate one at a time, mostly into logs and arctangents.</p>
+<div class="box key"><b>Steps</b>
+<ol class="steps">
+<li>If degree of top ≥ degree of bottom, <b>long divide</b> first.</li>
+<li><b>Factor</b> the bottom completely into linear factors and irreducible quadratics.</li>
+<li>Write the decomposition:
+<ul><li>each linear factor \((x-r)^m\) gives \(\frac{A_1}{x-r}+\frac{A_2}{(x-r)^2}+\cdots+\frac{A_m}{(x-r)^m}\);</li>
+<li>each irreducible quadratic \((x^2+px+q)^n\) gives \(\frac{B_1x+C_1}{x^2+px+q}+\cdots+\frac{B_nx+C_n}{(x^2+px+q)^n}\).</li></ul></li>
+<li>Multiply through by the bottom and find the constants: plug in roots, and/or compare coefficients.</li>
+<li>Integrate each piece.</li></ol></div>
+<div class="box key"><b>Shortcut for distinct linear factors (cover-up)</b> For the term \(\frac{A}{x-r}\): cover up \((x-r)\) in the original fraction and plug \(x=r\) into what's left.</div>
+<div class="box ex"><b>Example 1</b> \(\displaystyle\int\frac{x^2+4x+1}{(x-1)(x+1)(x+3)}\,dx\)
+<details><summary>Show solution</summary>
+<p>Cover-up: \(A=\frac{1+4+1}{(2)(4)}=\frac34\), \(B=\frac{1-4+1}{(-2)(2)}=\frac12\), \(C=\frac{9-12+1}{(-4)(-2)}=-\frac14\).</p>
+<p>Answer: \(\frac34\ln|x-1|+\frac12\ln|x+1|-\frac14\ln|x+3|+C\).</p></details></div>
+<div class="box ex"><b>Example 2 (repeated factor)</b> \(\displaystyle\int\frac{6x+7}{(x+2)^2}\,dx\)
+<details><summary>Show solution</summary>
+<p>\(\frac{6x+7}{(x+2)^2}=\frac{A}{x+2}+\frac{B}{(x+2)^2}\Rightarrow6x+7=A(x+2)+B\).</p>
+<p>Compare: \(A=6\), \(2A+B=7\Rightarrow B=-5\).</p>
+<p>\(\int\left(\frac6{x+2}-\frac5{(x+2)^2}\right)dx=6\ln|x+2|+\frac5{x+2}+C\).</p></details></div>
+<div class="box ex"><b>Example 3 (quadratic factor)</b> \(\displaystyle\int\frac{-2x+4}{(x^2+1)(x-1)^2}\,dx\)
+<details><summary>Show solution</summary>
+<p>\(\frac{Ax+B}{x^2+1}+\frac{C}{x-1}+\frac{D}{(x-1)^2}\). Solving gives \(A=2,B=1,C=-2,D=1\).</p>
+<p>(\(x=1\) gives \(2=2D\), so \(D=1\); comparing the \(x^3\), constant and \(x\) coefficients gives the rest.)</p>
+<p>\(\int\frac{2x+1}{x^2+1}dx=\ln(x^2+1)+\tan^{-1}x\); \(\int\frac{-2}{x-1}dx=-2\ln|x-1|\); \(\int\frac{dx}{(x-1)^2}=-\frac1{x-1}\).</p>
+<p>Answer: \(\ln(x^2+1)+\tan^{-1}x-2\ln|x-1|-\frac1{x-1}+C\).</p></details></div>
+<div class="box ex"><b>Example 4 (divide first)</b> \(\displaystyle\int\frac{2x^3-4x^2-x-3}{x^2-2x-3}\,dx\)
+<details><summary>Show solution</summary>
+<p>Long division: \(2x+\frac{5x-3}{x^2-2x-3}\). Bottom \(=(x-3)(x+1)\).</p>
+<p>Cover-up: \(\frac{5x-3}{(x-3)(x+1)}=\frac{3}{x-3}+\frac{2}{x+1}\).</p>
+<p>Answer: \(x^2+3\ln|x-3|+2\ln|x+1|+C\).</p></details></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>Skipping the long division when the fraction is improper.</li><li>For \((x-r)^2\), writing only \(\frac{A}{(x-r)^2}\) and forgetting \(\frac{A}{x-r}\).</li><li>Putting just a constant over an irreducible quadratic: it needs \(Bx+C\).</li><li>\(\int\frac{dx}{(x-1)^2}\) is not a log: it's \(-\frac{1}{x-1}\).</li></ul></div>
+</template>
+
+<template id="lec-6.1">
+<p class="lead">To find the volume of a solid, slice it into thin pieces, find the area of a slice, and add the slices with an integral. The outline puts the emphasis on <b>disks and washers</b>.</p>
+<div class="box def"><b>Volume by slicing</b> If the cross-section perpendicular to the x-axis at \(x\) has area \(A(x)\),
+\[V=\int_a^bA(x)\,dx.\]</div>
+<div class="box ex"><b>Example 1 (known cross-sections)</b> A pyramid is 3 m tall with a square base 3 m by 3 m. The cross-section at distance \(x\) from the top is a square of side \(x\). Find the volume.
+<details><summary>Show solution</summary><p>\(A(x)=x^2\), so \(V=\int_0^3x^2\,dx=9\) m³.</p></details></div>
+<h3>Solids of revolution: disks</h3>
+<div class="box thm"><b>Disk method</b> Rotate the region under \(y=R(x)\) about the x-axis. Each slice is a disk of radius \(R(x)\):
+\[V=\int_a^b\pi\,[R(x)]^2\,dx.\]</div>
+<div class="box ex"><b>Example 2</b> The region under \(y=\sqrt x\), \(0\le x\le4\), rotated about the x-axis.
+<details><summary>Show solution</summary><p>\(V=\pi\int_0^4(\sqrt x)^2dx=\pi\int_0^4x\,dx=8\pi\).</p></details></div>
+<div class="box ex"><b>Example 3 (axis not the x-axis)</b> The region bounded by \(y=\sqrt x\), \(y=1\) and \(x=4\), rotated about the line \(y=1\).
+<details><summary>Show solution</summary>
+<p>Radius = distance from the curve to the axis: \(R(x)=\sqrt x-1\), for \(1\le x\le4\).</p>
+<p>\(V=\pi\int_1^4(\sqrt x-1)^2dx=\pi\int_1^4(x-2\sqrt x+1)dx=\pi\left[\frac{x^2}{2}-\frac43x^{3/2}+x\right]_1^4=\frac{7\pi}{6}\).</p></details></div>
+<div class="box ex"><b>Example 4 (about the y-axis)</b> The region between \(x=\frac2y\), the y-axis, \(y=1\) and \(y=4\), rotated about the y-axis.
+<details><summary>Show solution</summary><p>Slices are horizontal, so integrate in \(y\): \(V=\pi\int_1^4\left(\frac2y\right)^2dy=4\pi\left[-\frac1y\right]_1^4=3\pi\).</p></details></div>
+<h3>Washers (a disk with a hole)</h3>
+<div class="box thm"><b>Washer method</b> If the region doesn't touch the axis, each slice has an outer radius \(R(x)\) and inner radius \(r(x)\):
+\[V=\int_a^b\pi\left([R(x)]^2-[r(x)]^2\right)dx.\]</div>
+<div class="box ex"><b>Example 5</b> The region between \(y=x^2+1\) and \(y=-x+3\), rotated about the x-axis.
+<details><summary>Show solution</summary>
+<p>Intersections: \(x^2+1=-x+3\Rightarrow x=-2,1\). Outer \(R=-x+3\), inner \(r=x^2+1\).</p>
+<p>\(V=\pi\int_{-2}^{1}\left[(3-x)^2-(x^2+1)^2\right]dx=\pi\int_{-2}^1(8-6x-x^2-x^4)\,dx=\frac{117\pi}{5}\).</p></details></div>
+<div class="box key"><b>How to set up any disk/washer problem</b>
+<ol class="steps"><li>Sketch the region and the axis.</li><li>Draw a slice <b>perpendicular</b> to the axis: axis horizontal → \(dx\); axis vertical → \(dy\).</li><li>Outer radius = distance from the axis to the far edge; inner radius = distance to the near edge (0 if the region touches the axis).</li><li>For an axis \(y=k\): radius \(=|y_{\text{curve}}-k|\).</li></ol></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>\(\pi(R-r)^2\) instead of \(\pi(R^2-r^2)\).</li><li>Using the function value as the radius when the axis isn't \(y=0\).</li><li>Integrating in \(x\) when the slices are horizontal.</li></ul></div>
+</template>
+
+<template id="lec-8.8">
+<p class="lead">An improper integral has an infinite limit or an integrand that blows up. You handle it by replacing the problem point with a variable and taking a limit. If the limit is a finite number, the integral <b>converges</b>; otherwise it <b>diverges</b>.</p>
+<div class="box def"><b>Type I: infinite interval</b>
+\[\int_a^\infty f=\lim_{b\to\infty}\int_a^b f,\qquad\int_{-\infty}^b f=\lim_{a\to-\infty}\int_a^b f,\]
+\[\int_{-\infty}^\infty f=\int_{-\infty}^c f+\int_c^\infty f\quad\text{(both must converge).}\]</div>
+<div class="box def"><b>Type II: infinite discontinuity</b> If \(f\) blows up at \(b\): \(\int_a^bf=\lim_{c\to b^-}\int_a^cf\). If it blows up at \(a\), approach from the right. If it blows up at a point \(c\) <b>inside</b> \([a,b]\), split there; both parts must converge.</div>
+<div class="box thm"><b>p-integrals (memorize)</b>
+\[\int_1^\infty\frac{dx}{x^p}\ \text{converges}\iff p\gt1\ \left(\text{value }\tfrac{1}{p-1}\right)\]\[\int_0^1\frac{dx}{x^p}\ \text{converges}\iff p\lt1\ \left(\text{value }\tfrac{1}{1-p}\right)\]</div>
+<div class="box ex"><b>Example 1</b> \(\displaystyle\int_1^\infty\frac{\ln x}{x^2}\,dx\)
+<details><summary>Show solution</summary>
+<p>Parts: \(u=\ln x\), \(v=-\frac1x\): \(\int_1^b\frac{\ln x}{x^2}dx=\left[-\frac{\ln x}{x}-\frac1x\right]_1^b=-\frac{\ln b}{b}-\frac1b+1\).</p>
+<p>As \(b\to\infty\), \(\frac{\ln b}{b}\to0\) (l'Hôpital). Converges to \(1\).</p></details></div>
+<div class="box ex"><b>Example 2</b> \(\displaystyle\int_{-\infty}^{\infty}\frac{dx}{1+x^2}\)
+<details><summary>Show solution</summary><p>Split at 0: each half is \(\lim\tan^{-1}\) \(=\frac\pi2\). Total \(\pi\).</p></details></div>
+<div class="box ex"><b>Example 3 (blow-up inside)</b> \(\displaystyle\int_0^3\frac{dx}{(x-1)^{2/3}}\)
+<details><summary>Show solution</summary>
+<p>Blows up at \(x=1\). Antiderivative \(3(x-1)^{1/3}\).</p>
+<p>\(\int_0^1=3(0)-3(-1)=3\); \(\int_1^3=3\sqrt[3]2-0\). Both converge: total \(3+3\sqrt[3]2\).</p></details></div>
+<div class="box warn"><b>The classic trap</b> \(\displaystyle\int_{-1}^1\frac{dx}{x^2}\). Blindly: \(\left[-\frac1x\right]_{-1}^1=-2\), which is impossible since the integrand is positive. It blows up at 0, so split: \(\int_0^1\frac{dx}{x^2}\) diverges (p = 2 ≥ 1), so the whole integral <b>diverges</b>. Always check for blow-ups inside the interval.</div>
+<h3>Comparison tests (when you can't integrate)</h3>
+<div class="box thm"><b>Direct comparison</b> If \(0\le f(x)\le g(x)\) for \(x\ge a\): if \(\int_a^\infty g\) converges, so does \(\int_a^\infty f\); if \(\int_a^\infty f\) diverges, so does \(\int_a^\infty g\).<br><br>
+<b>Limit comparison</b> If \(f,g\gt0\) and \(\lim_{x\to\infty}\frac{f(x)}{g(x)}=L\) with \(0\lt L\lt\infty\), both integrals behave the same.</div>
+<div class="box ex"><b>Example 4</b> Does \(\int_1^\infty e^{-x^2}dx\) converge? Does \(\int_1^\infty\frac{dx}{\sqrt{x}+1}\)?
+<details><summary>Show solution</summary>
+<p>For \(x\ge1\), \(x^2\ge x\), so \(e^{-x^2}\le e^{-x}\), and \(\int_1^\infty e^{-x}dx=e^{-1}\) converges. So it converges.</p>
+<p>Compare \(\frac{1}{\sqrt x+1}\) with \(\frac1{\sqrt x}\): ratio \(\to1\), and \(\int_1^\infty\frac{dx}{\sqrt x}\) diverges (p = ½). So it diverges.</p></details></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>Writing \(\infty\) into an antiderivative instead of using a limit (you'll lose marks).</li><li>For \(\int_{-\infty}^\infty\), taking \(\lim_{b\to\infty}\int_{-b}^b\): that's not the definition. Split and check both halves.</li><li>Concluding convergence because \(f(x)\to0\). \(\int_1^\infty\frac1x\,dx\) diverges even though \(\frac1x\to0\).</li></ul></div>
+</template>
+
+<template id="lec-10.1">
+<p class="lead">A sequence is an infinite list of numbers \(a_1,a_2,a_3,\dots\). The question is always: do the terms settle down to one number (converge) or not (diverge)?</p>
+<div class="box def"><b>Convergence</b> \(\lim_{n\to\infty}a_n=L\) means \(a_n\) gets as close to \(L\) as you want once \(n\) is large enough. If no such \(L\) exists (the terms blow up or keep jumping around), the sequence diverges.</div>
+<div class="box thm"><b>Tools</b>
+<ul>
+<li><b>Limit laws</b>: sums, products, quotients and constant multiples, as for functions.</li>
+<li><b>Functions</b>: if \(f(x)\to L\) as \(x\to\infty\) and \(a_n=f(n)\), then \(a_n\to L\). This lets you use <b>l'Hôpital's rule</b> on \(f(x)\).</li>
+<li><b>Sandwich</b>: if \(b_n\le a_n\le c_n\) and \(b_n,c_n\to L\), then \(a_n\to L\). Special case: \(|a_n|\to0\Rightarrow a_n\to0\).</li>
+<li><b>Continuous functions</b>: if \(a_n\to L\) and \(f\) is continuous at \(L\), then \(f(a_n)\to f(L)\).</li>
+</ul></div>
+<div class="box thm"><b>Limits to memorize</b>
+\[\frac{\ln n}{n}\to0,\quad\sqrt[n]{n}\to1,\quad x^{1/n}\to1\ (x\gt0)\]\[x^n\to0\ (|x|\lt1),\quad\left(1+\frac xn\right)^n\to e^x,\quad\frac{x^n}{n!}\to0\]</div>
+<div class="box ex"><b>Example 1</b> Find the limits: (a) \(\frac{2n^2+1}{5n^2-n}\) (b) \(\frac{\cos n}{n}\) (c) \(\left(1+\frac2n\right)^n\) (d) \((-1)^n\)
+<details><summary>Show solution</summary>
+<p>(a) Divide by \(n^2\): \(\to\frac25\).</p>
+<p>(b) \(-\frac1n\le\frac{\cos n}{n}\le\frac1n\), sandwich: \(\to0\).</p>
+<p>(c) Table limit with \(x=2\): \(\to e^2\).</p>
+<p>(d) Alternates \(-1,1,-1,\dots\): diverges.</p></details></div>
+<div class="box ex"><b>Example 2</b> \(a_n=\frac{n!}{n^n}\). Does it converge?
+<details><summary>Show solution</summary>
+<p>\(\frac{n!}{n^n}=\frac{1}{n}\cdot\frac{2}{n}\cdots\frac{n}{n}\le\frac1n\) because every other factor is at most 1. So \(0\lt a_n\le\frac1n\to0\): converges to 0.</p></details></div>
+<div class="box ex"><b>Example 3 (l'Hôpital)</b> \(\displaystyle\lim_{n\to\infty}\left(\frac{n+1}{n-1}\right)^n\)
+<details><summary>Show solution</summary>
+<p>Take logs: \(\ln a_n=n\ln\frac{n+1}{n-1}\), a "\(\infty\cdot0\)" form. Rewrite as \(\frac{\ln\frac{x+1}{x-1}}{1/x}\) and use l'Hôpital; the limit is 2.</p>
+<p>So \(a_n\to e^2\).</p></details></div>
+<div class="box thm"><b>Monotone sequence theorem</b> A sequence that is <b>monotonic</b> (always increasing or always decreasing) and <b>bounded</b> converges. Useful for sequences defined recursively, like \(a_{n+1}=\sqrt{2+a_n}\).</div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>A sequence converging is not the same as a series converging (10.2). \(\frac1n\to0\), but \(\sum\frac1n\) diverges.</li><li>l'Hôpital is for functions of \(x\), not \(n\): switch to \(f(x)\) first.</li><li>\(n!\) beats \(x^n\), which beats \(n^k\), which beats \(\ln n\) as \(n\to\infty\).</li></ul></div>
+</template>
+
+<template id="lec-10.2">
+<p class="lead">A series adds up all the terms of a sequence: \(a_1+a_2+a_3+\cdots\). You can't add infinitely many numbers directly, so you look at the <b>partial sums</b> and ask whether they settle down.</p>
+<div class="box def"><b>Partial sums and convergence</b> \(s_n=a_1+\cdots+a_n\). The series \(\sum a_n\) <b>converges to \(S\)</b> if \(s_n\to S\). Otherwise it <b>diverges</b>.</div>
+<div class="box thm"><b>Geometric series</b>
+\[\sum_{n=1}^\infty ar^{n-1}=a+ar+ar^2+\cdots=\frac{a}{1-r}\quad\text{if }|r|\lt1;\quad\text{diverges if }|r|\ge1.\]
+\(a\) = first term, \(r\) = ratio between consecutive terms.</div>
+<div class="box ex"><b>Example 1</b> \(\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n5}{4^n}\) and the repeating decimal \(0.\overline{08}\).
+<details><summary>Show solution</summary>
+<p>\(a=5\), \(r=-\frac14\): sum \(=\frac{5}{1+\frac14}=4\).</p>
+<p>\(0.080808\ldots=\frac{8}{100}+\frac{8}{100^2}+\cdots=\frac{8/100}{1-1/100}=\frac{8}{99}\).</p></details></div>
+<div class="box thm"><b>nth-term test for divergence</b> If \(a_n\not\to0\), then \(\sum a_n\) <b>diverges</b>.<br><br>
+<b>Careful:</b> if \(a_n\to0\), this test says <b>nothing</b>. The harmonic series \(\sum\frac1n\) has terms going to 0 but diverges.</div>
+<div class="box ex"><b>Example 2</b> Does \(\sum\frac{n}{n+1}\) converge?
+<details><summary>Show solution</summary><p>\(\frac{n}{n+1}\to1\ne0\). Diverges by the nth-term test.</p></details></div>
+<h3>Telescoping series</h3>
+<p>Some series cancel almost completely when you write out \(s_n\).</p>
+<div class="box ex"><b>Example 3</b> \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{n(n+1)}\)
+<details><summary>Show solution</summary>
+<p>Partial fractions: \(\frac1{n(n+1)}=\frac1n-\frac1{n+1}\).</p>
+<p>\(s_n=\left(1-\tfrac12\right)+\left(\tfrac12-\tfrac13\right)+\cdots+\left(\tfrac1n-\tfrac1{n+1}\right)=1-\frac1{n+1}\to1\). Sum \(=1\).</p></details></div>
+<div class="box thm"><b>Combining series</b> If \(\sum a_n=A\) and \(\sum b_n=B\), then \(\sum(a_n\pm b_n)=A\pm B\) and \(\sum ka_n=kA\). Convergent + divergent = divergent. Adding or removing finitely many terms doesn't change convergence (it may change the sum).</div>
+<div class="box ex"><b>Example 4</b> \(\displaystyle\sum_{n=0}^{\infty}\left(\frac{1}{2^n}-\frac{1}{3^n}\right)\)
+<details><summary>Show solution</summary><p>\(\frac{1}{1-\frac12}-\frac1{1-\frac13}=2-\frac32=\frac12\).</p></details></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>Wrong first term: \(\sum_{n=1}^\infty\frac{1}{2^n}\) starts at \(\frac12\), so it's \(\frac{1/2}{1-1/2}=1\), not 2.</li><li>"Terms go to 0, so it converges" is <b>false</b>.</li></ul></div>
+</template>
+
+<template id="lec-10.3">
+<p class="lead">For series with positive, decreasing terms, compare the sum with an integral. If the area under the curve is finite, the sum is finite too, and the reverse.</p>
+<div class="box thm"><b>Integral test</b> Suppose \(a_n=f(n)\) where \(f\) is <b>positive, continuous and decreasing</b> for \(x\ge N\). Then
+\[\sum_{n=N}^\infty a_n\quad\text{and}\quad\int_N^\infty f(x)\,dx\]
+either both converge or both diverge. (The series' sum is <b>not</b> equal to the integral's value.)</div>
+<div class="box thm"><b>p-series</b>
+\[\sum_{n=1}^\infty\frac{1}{n^p}\ \text{converges if }p\gt1,\ \text{diverges if }p\le1.\]
+\(p=1\) is the <b>harmonic series</b> \(\sum\frac1n\), which diverges.</div>
+<div class="box ex"><b>Example 1</b> \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^2+1}\)
+<details><summary>Show solution</summary><p>\(f(x)=\frac{1}{x^2+1}\) is positive, continuous, decreasing. \(\int_1^\infty\frac{dx}{1+x^2}=\frac\pi2-\frac\pi4=\frac\pi4\). Converges.</p></details></div>
+<div class="box ex"><b>Example 2</b> \(\displaystyle\sum_{n=1}^{\infty}ne^{-n^2}\)
+<details><summary>Show solution</summary>
+<p>\(f(x)=xe^{-x^2}\); \(f'(x)=e^{-x^2}(1-2x^2)\lt0\) for \(x\ge1\), so it decreases.</p>
+<p>\(\int_1^\infty xe^{-x^2}dx=\left[-\tfrac12e^{-x^2}\right]_1^\infty=\frac{1}{2e}\). Converges.</p></details></div>
+<div class="box ex"><b>Example 3</b> \(\displaystyle\sum_{n=2}^{\infty}\frac{1}{n\ln n}\)
+<details><summary>Show solution</summary><p>\(\int_2^\infty\frac{dx}{x\ln x}\), with \(u=\ln x\): \(=\lim\big[\ln(\ln x)\big]_2^b=\infty\). Diverges.</p></details></div>
+<div class="box thm"><b>Error estimate</b> If the integral test applies and \(R_n=S-s_n\) is the error after \(n\) terms,
+\[\int_{n+1}^\infty f(x)\,dx\le R_n\le\int_n^\infty f(x)\,dx.\]</div>
+<div class="box ex"><b>Example 4</b> How far is \(s_{10}\) from the true sum of \(\sum\frac{1}{n^2}\)?
+<details><summary>Show solution</summary><p>\(\int_n^\infty\frac{dx}{x^2}=\frac1n\). So \(\frac1{11}\le R_{10}\le\frac1{10}\): the error is between 0.091 and 0.1.</p></details></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>Not checking that \(f\) is <b>decreasing</b> (use \(f'\lt0\)).</li><li>Saying the series sums to the integral's value.</li><li>Using the integral test when the integral is hard. Comparison (10.4) is often quicker.</li></ul></div>
+</template>
+
+<template id="lec-10.4">
+<p class="lead">Comparison tests decide convergence by comparing your series with one you already know, usually a p-series or a geometric series. They're the workhorse for anything that looks like a fraction of powers.</p>
+<div class="box thm"><b>Direct comparison test</b> Suppose \(0\le a_n\le b_n\) for all large \(n\).
+<ul><li>If \(\sum b_n\) converges, then \(\sum a_n\) converges (smaller than finite).</li><li>If \(\sum a_n\) diverges, then \(\sum b_n\) diverges (bigger than infinite).</li></ul></div>
+<div class="box thm"><b>Limit comparison test</b> Suppose \(a_n,b_n\gt0\) and \(c=\lim_{n\to\infty}\frac{a_n}{b_n}\).
+<ul><li>\(0\lt c\lt\infty\): both converge or both diverge.</li><li>\(c=0\) and \(\sum b_n\) converges ⇒ \(\sum a_n\) converges.</li><li>\(c=\infty\) and \(\sum b_n\) diverges ⇒ \(\sum a_n\) diverges.</li></ul></div>
+<div class="box key"><b>Picking \(b_n\)</b> Keep only the <b>highest power</b> on top and bottom. \(\frac{2n+1}{n^2+2n+1}\) behaves like \(\frac{2n}{n^2}=\frac2n\), so compare with \(\frac1n\).</div>
+<div class="box ex"><b>Example 1</b> \(\displaystyle\sum\frac{5}{5n-1}\)
+<details><summary>Show solution</summary><p>Compare with \(\frac1n\): \(\frac{5/(5n-1)}{1/n}=\frac{5n}{5n-1}\to1\). Harmonic diverges, so this <b>diverges</b>.</p></details></div>
+<div class="box ex"><b>Example 2</b> \(\displaystyle\sum\frac{1}{2^n+\sqrt n}\)
+<details><summary>Show solution</summary><p>\(\frac{1}{2^n+\sqrt n}\le\frac{1}{2^n}\), and \(\sum\frac1{2^n}\) is geometric with \(r=\frac12\). <b>Converges</b> by direct comparison.</p></details></div>
+<div class="box ex"><b>Example 3</b> \(\displaystyle\sum\frac{2n^2+3n}{\sqrt{5+n^5}}\)
+<details><summary>Show solution</summary>
+<p>Highest powers: \(\frac{2n^2}{n^{5/2}}=\frac{2}{n^{1/2}}\). Compare with \(\frac{1}{\sqrt n}\): ratio \(\to2\).</p>
+<p>\(\sum\frac1{\sqrt n}\) diverges (p = ½), so this <b>diverges</b>.</p></details></div>
+<div class="box ex"><b>Example 4 (c = 0 case)</b> \(\displaystyle\sum\frac{\ln n}{n^{3/2}}\)
+<details><summary>Show solution</summary>
+<p>Compare with \(\frac{1}{n^{5/4}}\) (a power between 1 and 3/2): \(\frac{\ln n/n^{3/2}}{1/n^{5/4}}=\frac{\ln n}{n^{1/4}}\to0\).</p>
+<p>\(\sum\frac1{n^{5/4}}\) converges, so this <b>converges</b>.</p></details></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>Direct comparison in the wrong direction: "smaller than a divergent series" tells you nothing.</li><li>Using \(\frac{1}{n^2}\) to show \(\frac{1}{n^2-1}\) converges with direct comparison doesn't work (\(\frac{1}{n^2-1}\gt\frac1{n^2}\)). Use limit comparison instead.</li><li>These tests need <b>positive</b> terms.</li></ul></div>
+</template>
+
+<template id="lec-10.5">
+<p class="lead">The ratio and root tests compare a series with a geometric series, using the series itself. They're the best tools when you see factorials or \(n\)th powers.</p>
+<div class="box thm"><b>Absolute convergence</b> \(\sum a_n\) converges <b>absolutely</b> if \(\sum|a_n|\) converges. Absolute convergence implies convergence.</div>
+<div class="box thm"><b>Ratio test</b> Let \(\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|\).
+<ul><li>\(\rho\lt1\): converges absolutely.</li><li>\(\rho\gt1\) (or \(\infty\)): diverges.</li><li>\(\rho=1\): the test tells you nothing.</li></ul></div>
+<div class="box thm"><b>Root test</b> Let \(\rho=\lim_{n\to\infty}\sqrt[n]{|a_n|}\). Same three conclusions.</div>
+<div class="box key"><b>Which one?</b> Factorials (\(n!\), \((2n)!\)) → ratio test. Everything raised to the \(n\)th power, like \(\left(\frac{n}{2n+1}\right)^n\) → root test.</div>
+<div class="box ex"><b>Example 1</b> \(\displaystyle\sum\frac{3^n}{n!}\)
+<details><summary>Show solution</summary><p>\(\frac{a_{n+1}}{a_n}=\frac{3^{n+1}}{(n+1)!}\cdot\frac{n!}{3^n}=\frac{3}{n+1}\to0\lt1\). Converges.</p></details></div>
+<div class="box ex"><b>Example 2</b> \(\displaystyle\sum\frac{(2n)!}{n!\,n!}\)
+<details><summary>Show solution</summary>
+<p>\(\frac{a_{n+1}}{a_n}=\frac{(2n+2)(2n+1)}{(n+1)(n+1)}\to4\gt1\). Diverges.</p>
+<p>Simplifying factorial ratios: \(\frac{(n+1)!}{n!}=n+1\) and \(\frac{(2n+2)!}{(2n)!}=(2n+2)(2n+1)\).</p></details></div>
+<div class="box ex"><b>Example 3</b> \(\displaystyle\sum\frac{n^2}{2^n}\) and \(\displaystyle\sum\left(\frac{1}{1+n}\right)^n\)
+<details><summary>Show solution</summary>
+<p>Root: \(\frac{(\sqrt[n]n)^2}{2}\to\frac12\lt1\). Converges.</p>
+<p>Root: \(\frac{1}{1+n}\to0\). Converges.</p></details></div>
+<div class="box ex"><b>Example 4 (when the test fails)</b> Try the ratio test on \(\sum\frac1n\) and \(\sum\frac1{n^2}\).
+<details><summary>Show solution</summary><p>Both give \(\rho=1\), but one diverges and one converges. When \(\rho=1\), switch to another test (comparison, integral, p-series). Ratio and root tests are useless for plain powers of \(n\).</p></details></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>Writing "\(\rho=1\), so it converges". It doesn't tell you anything.</li><li>Forgetting the absolute value when terms alternate.</li><li>Algebra slips with factorials: \((n+1)!=(n+1)\cdot n!\).</li></ul></div>
+</template>
+
+<template id="lec-10.6">
+<p class="lead">Alternating series flip sign every term: \(u_1-u_2+u_3-\cdots\). The cancelling lets some of them converge even when the series of absolute values doesn't.</p>
+<div class="box thm"><b>Alternating series test (Leibniz)</b> \(\sum(-1)^{n+1}u_n\) converges if all three hold:
+<ol><li>\(u_n\gt0\);</li><li>\(u_n\) is decreasing (for \(n\) large enough);</li><li>\(u_n\to0\).</li></ol></div>
+<div class="box ex"><b>Example 1</b> The alternating harmonic series \(1-\frac12+\frac13-\frac14+\cdots\)
+<details><summary>Show solution</summary><p>\(u_n=\frac1n\) is positive, decreasing, \(\to0\). Converges (its sum is \(\ln2\)). The series of absolute values is the harmonic series, which diverges.</p></details></div>
+<div class="box def"><b>Absolute vs conditional</b>
+<ul><li><b>Absolutely convergent</b>: \(\sum|a_n|\) converges.</li><li><b>Conditionally convergent</b>: \(\sum a_n\) converges but \(\sum|a_n|\) diverges.</li></ul>
+Exams often ask "absolutely convergent, conditionally convergent, or divergent?". Check absolute convergence first; if that fails, try the alternating series test.</div>
+<div class="box ex"><b>Example 2</b> Classify: (a) \(\sum\frac{(-1)^n}{n^2}\) (b) \(\sum\frac{(-1)^{n+1}n}{n^2+1}\) (c) \(\sum\frac{(-1)^nn}{n+1}\)
+<details><summary>Show solution</summary>
+<p>(a) \(\sum\frac1{n^2}\) converges, so <b>absolutely convergent</b>.</p>
+<p>(b) \(|a_n|\approx\frac1n\): diverges by limit comparison. Alternating test: \(f(x)=\frac{x}{x^2+1}\) has \(f'=\frac{1-x^2}{(x^2+1)^2}\le0\) for \(x\ge1\), and \(\to0\). So <b>conditionally convergent</b>.</p>
+<p>(c) \(\frac{n}{n+1}\to1\), so the terms don't go to 0. <b>Divergent</b> (nth-term test).</p></details></div>
+<div class="box thm"><b>Error estimate</b> If the alternating series test applies, the error after \(n\) terms is at most the first term you left out:
+\[|S-s_n|\le u_{n+1},\]
+and the error has the same sign as that term.</div>
+<div class="box ex"><b>Example 3</b> Estimate \(\sum\frac{(-1)^{n+1}}{n^3}\) using 4 terms. How accurate is it?
+<details><summary>Show solution</summary><p>\(s_4=1-\frac18+\frac1{27}-\frac1{64}\approx0.8965\). Error \(\le u_5=\frac{1}{125}=0.008\).</p></details></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>Skipping the "decreasing" check.</li><li>Saying "diverges" because \(\sum|a_n|\) diverges. That only rules out <b>absolute</b> convergence.</li><li>Rearranging a conditionally convergent series changes its sum; absolutely convergent ones are safe.</li></ul></div>
+</template>
+
+<template id="lec-10.7">
+<p class="lead">A power series is like an infinite polynomial: \(\sum c_n(x-a)^n\). For each \(x\) it's a number series, so it converges for some \(x\) and not others. Your job: find exactly which \(x\).</p>
+<div class="box def"><b>Power series centered at \(a\)</b>
+\[\sum_{n=0}^\infty c_n(x-a)^n=c_0+c_1(x-a)+c_2(x-a)^2+\cdots\]</div>
+<div class="box thm"><b>Three possibilities</b> There is a <b>radius of convergence</b> \(R\):
+<ul><li>\(R=0\): converges only at \(x=a\);</li><li>\(R=\infty\): converges for every \(x\);</li><li>\(0\lt R\lt\infty\): converges absolutely for \(|x-a|\lt R\), diverges for \(|x-a|\gt R\). At the two endpoints \(x=a\pm R\) anything can happen.</li></ul></div>
+<div class="box key"><b>Recipe for the interval of convergence</b>
+<ol class="steps"><li>Ratio test on \(|u_n|\) (the whole term, \(x\) included).</li><li>Set the limit \(\lt1\) and solve for \(|x-a|\lt R\).</li><li><b>Check both endpoints separately</b> by plugging them in: you get number series; use 10.2–10.6.</li><li>Write the interval with the right brackets.</li></ol></div>
+<div class="box ex"><b>Example 1</b> \(\displaystyle\sum_{n=1}^{\infty}\frac{(x-3)^n}{n\,2^n}\)
+<details><summary>Show solution</summary>
+<p>\(\left|\frac{u_{n+1}}{u_n}\right|=\frac{|x-3|}{2}\cdot\frac{n}{n+1}\to\frac{|x-3|}{2}\lt1\Rightarrow|x-3|\lt2\). \(R=2\).</p>
+<p>\(x=5\): \(\sum\frac1n\), diverges. \(x=1\): \(\sum\frac{(-1)^n}{n}\), converges.</p>
+<p>Interval: \([1,5)\).</p></details></div>
+<div class="box ex"><b>Example 2</b> \(\sum\frac{x^n}{n!}\) and \(\sum n!\,x^n\)
+<details><summary>Show solution</summary>
+<p>\(\frac{|x|}{n+1}\to0\) for every \(x\): \(R=\infty\).</p>
+<p>\((n+1)|x|\to\infty\) unless \(x=0\): \(R=0\).</p></details></div>
+<div class="box thm"><b>Geometric series as a power series</b>
+\[\frac{1}{1-x}=\sum_{n=0}^\infty x^n=1+x+x^2+\cdots,\quad|x|\lt1.\]
+Replace \(x\) by anything: \(\frac{1}{1+x^2}=\sum(-1)^nx^{2n}\) for \(|x|\lt1\).</div>
+<div class="box thm"><b>Differentiate and integrate term by term</b> Inside \(|x-a|\lt R\) you can differentiate or integrate a power series term by term. The new series has the <b>same radius</b> (endpoints may change).</div>
+<div class="box ex"><b>Example 3</b> Find power series for \(\ln(1+x)\), \(\tan^{-1}x\) and \(\frac1{(1-x)^2}\).
+<details><summary>Show solution</summary>
+<p>Integrate \(\frac1{1+x}=\sum(-1)^nx^n\): \(\ln(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n+1}x^n}{n}=x-\frac{x^2}2+\frac{x^3}3-\cdots\), \(-1\lt x\le1\).</p>
+<p>Integrate \(\frac1{1+x^2}\): \(\tan^{-1}x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n+1}\), \(-1\le x\le1\).</p>
+<p>Differentiate \(\frac1{1-x}\): \(\frac{1}{(1-x)^2}=\sum_{n=1}^\infty nx^{n-1}\), \(|x|\lt1\).</p></details></div>
+<p class="muted">The outline says to skip multiplication of power series.</p>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>Forgetting the endpoints, or checking only one.</li><li>Giving \(R\) when the question asks for the interval (or the reverse).</li><li>Centre at \(a\): the interval is \(a-R\) to \(a+R\), not \(-R\) to \(R\).</li></ul></div>
+</template>
+
+<template id="lec-10.8">
+<p class="lead">A Taylor series writes a function as a power series built from its derivatives at one point. It's how calculators compute \(e^x\) and \(\sin x\), and how you approximate hard functions with polynomials.</p>
+<div class="box def"><b>Taylor series of \(f\) at \(x=a\)</b>
+\[\sum_{k=0}^\infty\frac{f^{(k)}(a)}{k!}(x-a)^k=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots\]
+At \(a=0\) it's called a <b>Maclaurin series</b>. Stopping at degree \(n\) gives the <b>Taylor polynomial</b> \(P_n(x)\).</div>
+<div class="box key"><b>Steps</b>
+<ol class="steps"><li>Compute \(f,f',f'',f''',\dots\) and look for a pattern.</li><li>Evaluate each at \(a\).</li><li>Divide the \(k\)th one by \(k!\) and multiply by \((x-a)^k\).</li></ol></div>
+<div class="box ex"><b>Example 1</b> Taylor polynomial of order 3 for \(\ln x\) at \(a=1\). Use it to estimate \(\ln1.1\).
+<details><summary>Show solution</summary>
+<p>\(f(1)=0\), \(f'=\frac1x\to1\), \(f''=-\frac1{x^2}\to-1\), \(f'''=\frac2{x^3}\to2\).</p>
+<p>\(P_3=(x-1)-\frac{(x-1)^2}{2}+\frac{2}{3!}(x-1)^3=(x-1)-\frac{(x-1)^2}2+\frac{(x-1)^3}3\).</p>
+<p>\(\ln1.1\approx0.1-0.005+0.000333=0.09533\) (true: 0.09531).</p></details></div>
+<div class="box ex"><b>Example 2</b> Taylor series of \(f(x)=\frac1x\) at \(a=2\).
+<details><summary>Show solution</summary>
+<p>\(f^{(k)}(x)=(-1)^kk!\,x^{-(k+1)}\), so \(\frac{f^{(k)}(2)}{k!}=\frac{(-1)^k}{2^{k+1}}\).</p>
+<p>\(\frac1x=\sum_{k=0}^\infty\frac{(-1)^k(x-2)^k}{2^{k+1}}\), a geometric series converging for \(|x-2|\lt2\).</p></details></div>
+<div class="box thm"><b>Maclaurin series to memorize</b>
+\[e^x=\sum_{n=0}^\infty\frac{x^n}{n!}\quad(\text{all }x)\]\[\sin x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{(2n+1)!},\qquad\cos x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n}}{(2n)!}\quad(\text{all }x)\]
+\[\frac{1}{1-x}=\sum_{n=0}^\infty x^n\ (|x|\lt1),\qquad\ln(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n+1}x^n}{n}\ (-1\lt x\le1)\]\[\tan^{-1}x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{2n+1}\ (-1\le x\le1)\]</div>
+<div class="box key"><b>Build new series from known ones</b> Substitute, multiply by a power of \(x\), differentiate, integrate. That's much faster than computing derivatives.</div>
+<div class="box ex"><b>Example 3</b> Maclaurin series of \(e^{-x^2}\), \(x\cos x\), and \(\displaystyle\int_0^1 e^{-x^2}dx\) to 3 decimals.
+<details><summary>Show solution</summary>
+<p>\(e^{-x^2}=\sum\frac{(-x^2)^n}{n!}=1-x^2+\frac{x^4}{2!}-\frac{x^6}{3!}+\cdots\).</p>
+<p>\(x\cos x=x-\frac{x^3}{2!}+\frac{x^5}{4!}-\cdots\).</p>
+<p>Integrate term by term: \(1-\frac13+\frac1{10}-\frac1{42}+\frac1{216}-\cdots\approx0.747\) (alternating; next term \(\frac1{1320}\) is below 0.001).</p></details></div>
+<div class="box ex"><b>Example 4 (limits with series)</b> \(\displaystyle\lim_{x\to0}\frac{\sin x-x}{x^3}\)
+<details><summary>Show solution</summary><p>\(\sin x-x=-\frac{x^3}{6}+\frac{x^5}{120}-\cdots\). Divide by \(x^3\): \(-\frac16+\frac{x^2}{120}-\cdots\to-\frac16\).</p></details></div>
+<div class="box warn"><b>Common mistakes</b>
+<ul><li>Forgetting the \(k!\) in the denominator.</li><li>\(0!=1\).</li><li>Mixing up "order \(n\)" (highest power \(n\)) with "first \(n\) nonzero terms".</li></ul></div>
+</template>
+
+<template id="lec-strat-int">
+<p class="lead">On an exam nobody tells you which technique to use. This is the decision process to run through for every integral.</p>
+<div class="box key"><b>Integration strategy</b>
+<ol class="steps">
+<li><b>Simplify first.</b> Expand, split fractions, use identities, cancel. Many "hard" integrals are basic after algebra.</li>
+<li><b>Is it in the table?</b> Power rule, \(e^x\), \(\frac1x\), trig, \(\frac{1}{1+x^2}\), \(\frac1{\sqrt{1-x^2}}\).</li>
+<li><b>Substitution?</b> Look for a function and its derivative (up to a constant): an inside function, top = derivative of bottom.</li>
+<li><b>Classify by form:</b>
+<ul>
+<li>Product of different types (\(x^ne^x\), \(x\sin x\), \(\ln x\), \(\tan^{-1}x\), \(e^x\cos x\)) → <b>parts</b> (LIATE).</li>
+<li>Powers of \(\sin,\cos,\tan,\sec\) → <b>trig integrals</b> (odd power: save one; even: half-angle).</li>
+<li>\(\sqrt{a^2-x^2},\ \sqrt{a^2+x^2},\ \sqrt{x^2-a^2}\) → <b>trig substitution</b>.</li>
+<li>Polynomial ÷ polynomial → divide if needed, factor, <b>partial fractions</b>.</li>
+<li>Quadratic you can't factor → <b>complete the square</b>, then arctan or trig sub.</li>
+</ul></li>
+<li><b>Try again.</b> Another substitution, parts with a different \(u\), rewrite with identities, or multiply by a conjugate.</li>
+<li><b>Limits infinite or integrand blows up?</b> It's <b>improper</b>: use limits.</li>
+</ol></div>
+<div class="tbl"><table>
+<tr><th>You see</th><th>Try</th></tr>
+<tr><td>\(\int x\sqrt{x^2+1}\,dx\)</td><td>\(u=x^2+1\)</td></tr>
+<tr><td>\(\int x^2\ln x\,dx\)</td><td>Parts, \(u=\ln x\)</td></tr>
+<tr><td>\(\int\frac{x+1}{x^2-x-6}\,dx\)</td><td>Partial fractions</td></tr>
+<tr><td>\(\int\frac{dx}{x^2+4x+13}\)</td><td>Complete the square: \((x+2)^2+9\), arctan</td></tr>
+<tr><td>\(\int\sin^5x\cos^2x\,dx\)</td><td>Save one \(\sin x\), \(u=\cos x\)</td></tr>
+<tr><td>\(\int\frac{\sqrt{x^2-9}}{x}\,dx\)</td><td>\(x=3\sec\theta\)</td></tr>
+<tr><td>\(\int e^{\sqrt x}\,dx\)</td><td>\(u=\sqrt x\), then parts</td></tr>
+<tr><td>\(\int\frac{\ln x}{x}\,dx\)</td><td>\(u=\ln x\) (not parts)</td></tr>
+</table></div>
+<div class="box ex"><b>Practice</b> \(\displaystyle\int e^{\sqrt x}\,dx\)
+<details><summary>Show solution</summary>
+<p>\(u=\sqrt x\), \(x=u^2\), \(dx=2u\,du\): \(\int2ue^u\,du\).</p>
+<p>Parts: \(2(ue^u-e^u)+C=2e^{\sqrt x}(\sqrt x-1)+C\).</p></details></div>
+<p>Use Practice → <b>Choose the technique</b> to drill this until it's automatic.</p>
+</template>
+
+<template id="lec-strat-ser">
+<p class="lead">For "does this series converge?", run through the tests in this order. The first one that applies usually settles it.</p>
+<div class="box key"><b>Series strategy</b>
+<ol class="steps">
+<li><b>nth-term test</b>: if \(a_n\not\to0\), it <b>diverges</b>. Stop.</li>
+<li><b>Known form?</b> Geometric \(\sum ar^n\) (converges iff \(|r|\lt1\)), p-series \(\sum\frac1{n^p}\) (iff \(p\gt1\)), telescoping.</li>
+<li><b>Fraction of powers / roots</b> of \(n\) → <b>limit comparison</b> with the dominant-power p-series.</li>
+<li><b>Factorials or \(c^n\)</b> → <b>ratio test</b>.</li>
+<li><b>Everything to the \(n\)th power</b> → <b>root test</b>.</li>
+<li><b>\((-1)^n\) in it</b> → check absolute convergence first; if that fails, <b>alternating series test</b> (then it's conditional).</li>
+<li><b>\(f(n)\) easy to integrate</b> (like \(\frac{1}{n\ln n}\), \(ne^{-n^2}\)) → <b>integral test</b>.</li>
+<li><b>Bounded oscillation</b> like \(\sin^2n\), \(\cos n\) → <b>direct comparison</b> using \(|\sin|\le1\).</li>
+</ol></div>
+<div class="tbl"><table>
+<tr><th>Series</th><th>Test</th><th>Result</th></tr>
+<tr><td>\(\sum\frac{n^2+1}{n^4+n}\)</td><td>Limit comparison with \(\frac1{n^2}\)</td><td>Converges</td></tr>
+<tr><td>\(\sum\frac{n^3}{3^n}\)</td><td>Ratio: \(\rho=\frac13\)</td><td>Converges</td></tr>
+<tr><td>\(\sum\left(\frac{n}{2n+1}\right)^n\)</td><td>Root: \(\rho=\frac12\)</td><td>Converges</td></tr>
+<tr><td>\(\sum\frac{(-1)^n}{\ln n}\)</td><td>Alternating test; \(\sum\frac1{\ln n}\) diverges</td><td>Conditionally</td></tr>
+<tr><td>\(\sum\frac{n}{\sqrt{n^2+1}}\)</td><td>nth-term: \(\to1\)</td><td>Diverges</td></tr>
+<tr><td>\(\sum\frac{\cos^2n}{n^{3/2}}\)</td><td>Direct comparison with \(\frac{1}{n^{3/2}}\)</td><td>Converges</td></tr>
+</table></div>
+<div class="box warn"><b>On exams, always name the test</b> and show the condition you checked ("\(\rho=\frac13\lt1\), so the series converges by the ratio test"). A correct answer with no test named often gets little credit.</div>
+<p>Use Practice → <b>Converge or diverge?</b> to drill this.</p>
+</template>
